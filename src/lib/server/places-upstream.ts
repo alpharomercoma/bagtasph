@@ -1,0 +1,99 @@
+import type { LatLng, PlaceLite } from "@/lib/types";
+import { DETAILS_FIELD_MASK, NEARBY_FIELD_MASK, REFRESH_FIELD_MASK } from "./field-masks";
+import { googleFetch } from "./google-fetch";
+
+const PLACES_BASE = "https://places.googleapis.com/v1";
+
+interface GooglePlace {
+  id: string;
+  displayName?: { text?: string };
+  formattedAddress?: string;
+  location?: { latitude: number; longitude: number };
+  types?: string[];
+  primaryType?: string;
+  googleMapsUri?: string;
+  photos?: {
+    name: string;
+    authorAttributions?: { displayName?: string; uri?: string }[];
+  }[];
+}
+
+export function flattenPlace(g: GooglePlace): PlaceLite {
+  const photo = g.photos?.[0];
+  return {
+    id: g.id,
+    name: g.displayName?.text ?? "Unnamed place",
+    address: g.formattedAddress ?? "",
+    lat: g.location?.latitude ?? 0,
+    lng: g.location?.longitude ?? 0,
+    types: g.types ?? [],
+    primaryType: g.primaryType,
+    googleMapsUri: g.googleMapsUri ?? `https://www.google.com/maps/place/?q=place_id:${g.id}`,
+    photoName: photo?.name,
+    photoAttributions: photo?.authorAttributions?.map((a) => ({
+      displayName: a.displayName ?? "Google user",
+      uri: a.uri,
+    })),
+  };
+}
+
+export async function searchNearbyUpstream(
+  apiKey: string,
+  params: { center: LatLng; radiusMeters: number; includedTypes: string[] },
+): Promise<PlaceLite[]> {
+  const data = await googleFetch<{ places?: GooglePlace[] }>(`${PLACES_BASE}/places:searchNearby`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "X-Goog-Api-Key": apiKey,
+      "X-Goog-FieldMask": NEARBY_FIELD_MASK,
+    },
+    body: JSON.stringify({
+      locationRestriction: {
+        circle: {
+          center: { latitude: params.center.lat, longitude: params.center.lng },
+          radius: params.radiusMeters,
+        },
+      },
+      includedTypes: params.includedTypes,
+      maxResultCount: 20,
+      rankPreference: "POPULARITY",
+      languageCode: "en",
+      regionCode: "PH",
+    }),
+  });
+  return (data.places ?? []).map(flattenPlace);
+}
+
+export async function placeDetailsUpstream(apiKey: string, placeId: string): Promise<PlaceLite> {
+  const data = await googleFetch<GooglePlace>(`${PLACES_BASE}/places/${placeId}`, {
+    headers: {
+      "X-Goog-Api-Key": apiKey,
+      "X-Goog-FieldMask": DETAILS_FIELD_MASK,
+    },
+  });
+  return flattenPlace(data);
+}
+
+export async function refreshPlaceIdUpstream(
+  apiKey: string,
+  placeId: string,
+): Promise<{ id: string }> {
+  return googleFetch<{ id: string }>(`${PLACES_BASE}/places/${placeId}`, {
+    headers: {
+      "X-Goog-Api-Key": apiKey,
+      "X-Goog-FieldMask": REFRESH_FIELD_MASK,
+    },
+  });
+}
+
+export async function photoUriUpstream(
+  apiKey: string,
+  photoName: string,
+  maxWidthPx: number,
+): Promise<string> {
+  const data = await googleFetch<{ photoUri: string }>(
+    `${PLACES_BASE}/${photoName}/media?maxWidthPx=${maxWidthPx}&skipHttpRedirect=true&key=${apiKey}`,
+  );
+  return data.photoUri;
+}
