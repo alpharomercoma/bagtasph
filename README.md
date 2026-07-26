@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Libot 🛺
 
-## Getting Started
+**Your city, one swipe at a time.** *Ma-bored ka? Maglibot ka.*
 
-First, run the development server:
+Libot (Tagalog: *maglibot* — to roam around) is an open-source, no-sign-in, local-first web app for discovering interesting places near you in the Philippines. It shows nearby spots as a Tinder-style deck:
+
+- **Swipe right** → *Gusto ko!* — save it to your "Pupuntahan" (want to go) list
+- **Swipe left** → pass, not interested
+- **Swipe up** → *Napuntahan ko na!* — mark it as visited
+
+Each card shows how far the place is and how long it takes by **foot, bicycle, motorcycle, or car**, plus estimated fares for **Angkas / JoyRide / Move It** (moto-taxi) and **Grab / InDrive** (car) based on published LTFRB fare matrices.
+
+All your data (swipes, lists, notes) stays in **your browser** (IndexedDB). No accounts, no server database, no tracking.
+
+> Status: under active development.
+
+## Stack
+
+Next.js (App Router) · TypeScript · Tailwind CSS v4 · shadcn/ui · Motion · Dexie (IndexedDB) · Zustand · Zod · Vitest
+
+## Self-hosting (quick start)
 
 ```bash
+git clone <this repo> && cd libot
+npm install
+cp .env.example .env.local   # add your Google Maps API key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Full setup guide (API key restrictions, free-tier quota budget, deploy button): coming as milestones land.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## License
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
