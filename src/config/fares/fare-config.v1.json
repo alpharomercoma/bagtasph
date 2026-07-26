@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "asOf": "2026-07",
+  "sources": [
+    "LTFRB/DOTr motorcycle-taxi pilot fare matrix (Jan 2020, still governing Jul 2026)",
+    "LTFRB TNVS fare matrix effective 2026-03-19 (TopGear PH report of LTFRB approval)",
+    "LTFRB pick-up fare table, reinstated effective 2026-07-19 (GMA News report)"
+  ],
+  "motoTaxi": {
+    "regions": {
+      "ncr": {
+        "bands": [
+          { "uptoKm": 2, "flat": 50 },
+          { "uptoKm": 7, "perKm": 10 },
+          { "perKm": 15 }
+        ],
+        "surgeCap": 1.5
+      },
+      "cebu-cdo": {
+        "bands": [
+          { "uptoKm": 1, "flat": 20 },
+          { "uptoKm": 8, "perKm": 16 },
+          { "perKm": 20 }
+        ],
+        "surgeCap": 1.5
+      }
+    },
+    "addOns": { "angkasInsurance": 5, "moveitRideCover": 7 }
+  },
+  "tnvs": {
+    "classes": {
+      "hatchback": { "base": 55, "perKm": 13, "perMin": 2 },
+      "sedan": { "base": 65, "perKm": 15, "perMin": 2 },
+      "suv": { "base": 75, "perKm": 18, "perMin": 2 },
+      "premium": { "base": 165, "perKm": 36, "perMin": 4 }
+    },
+    "pickup": {
+      "perKm": { "hatchback": 24, "sedan": 26, "suv": 29, "premium": 58 },
+      "capKm": 5
+    },
+    "surgeCap": 2.0
+  },
+  "indrive": { "basis": "sedan", "bidRange": [1.0, 1.25] }
+}
