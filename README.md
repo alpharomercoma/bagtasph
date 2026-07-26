@@ -2,33 +2,73 @@
 
 **Your city, one swipe at a time.** *Ma-bored ka? Maglibot ka.*
 
-Libot (Tagalog: *maglibot* — to roam around) is an open-source, no-sign-in, local-first web app for discovering interesting places near you in the Philippines. It shows nearby spots as a Tinder-style deck:
+Libot (Tagalog: *maglibot* — to roam around) is an open-source, no-sign-in, **local-first** web app for discovering interesting places near you in the Philippines. It shows nearby spots as a Tinder-style deck:
 
-- **Swipe right** → *Gusto ko!* — save it to your "Pupuntahan" (want to go) list
-- **Swipe left** → pass, not interested
-- **Swipe up** → *Napuntahan ko na!* — mark it as visited
+- **Swipe right** → *Gusto ko!* — save it to your **Pupuntahan** (want to go) list
+- **Swipe left** → *Hindi* — pass, don't show again
+- **Swipe up** → *Napuntahan na!* — mark it as visited
 
-Each card shows how far the place is and how long it takes by **foot, bicycle, motorcycle, or car**, plus estimated fares for **Angkas / JoyRide / Move It** (moto-taxi) and **Grab / InDrive** (car) based on published LTFRB fare matrices.
+Every card shows the distance plus travel time by **foot 🚶, bicycle 🚲, motorcycle 🏍️, and car 🚗**, and estimated fares for **Angkas / JoyRide / Move It** (moto-taxi) and **Grab / InDrive** (car) computed from published **LTFRB fare matrices**.
 
-All your data (swipes, lists, notes) stays in **your browser** (IndexedDB). No accounts, no server database, no tracking.
+All your data — swipes, lists, notes — lives in **your browser** (IndexedDB). No accounts, no server database, no tracking. Drag, buttons, or keyboard (`←` `→` `↑`, `u` to undo) all work.
 
-> Status: under active development.
+## Features
 
-## Stack
+- 📍 Uses your location (or a manual city pick — Manila, QC, Makati, BGC, Cebu, CDO, Davao, Baguio, Iloilo…)
+- 🎛️ Filters: max distance (1–50 km) and category groups (cafés, food, malls, arcades, parks, museums, sights, nightlife, movies, wellness, books)
+- 🧾 Fare estimates as ranges (base → surge-capped), from a versioned, community-updatable [fare config](src/config/fares/fare-config.v1.json)
+- 📚 Lists page with per-verdict tabs, "open in Google Maps" links, move/remove actions
+- 💾 Export/import your data as JSON; clear everything anytime
+- 📲 Installable PWA, mobile-first "Manila golden hour" design
 
-Next.js (App Router) · TypeScript · Tailwind CSS v4 · shadcn/ui · Motion · Dexie (IndexedDB) · Zustand · Zod · Vitest
+## Self-hosting
 
-## Self-hosting (quick start)
+You need a Google Maps Platform API key with **Places API (New)** and **Routes API** enabled.
 
 ```bash
 git clone <this repo> && cd libot
 npm install
-cp .env.example .env.local   # add your Google Maps API key
-npm run dev
+cp .env.example .env.local     # put your key in GOOGLE_MAPS_API_KEY
+npm run dev                    # http://localhost:3000
 ```
 
-Full setup guide (API key restrictions, free-tier quota budget, deploy button): coming as milestones land.
+The key stays server-side: the browser talks only to Next.js route handlers that proxy Google with **hard-coded field masks** (so nobody can trigger expensive SKUs through your key) and per-IP rate limits.
+
+### Quota & cost notes (free tier, as of mid-2026)
+
+| What | Google SKU | Free/month | Used when |
+|---|---|---|---|
+| Deck search | Nearby Search Pro ($32/1k) | 5,000 | one call per enabled category per deck build |
+| Travel times (car, walk) | Compute Routes Essentials ($5/1k) | 10,000 | 2 calls per top card (session-cached) |
+| Travel times (motorcycle) | Compute Routes Enterprise ($15/1k) | 1,000 | 1 call per top card; falls back to drive×0.85 when exhausted |
+| Card photos | Place Details Photos ($7/1k) | 1,000 | 1 per card viewed |
+| Lists rehydration | Place Details Essentials ($5/1k) | 10,000 | batched, session-cached |
+
+Fine for personal or small-group use. For a public deployment, set **per-SKU quota caps and billing alerts** in the Google Cloud console — the app's rate limiter is best-effort on serverless. Bicycle routing isn't available in the PH, so bike times are always local estimates (labeled "est.").
+
+### Google ToS compliance (why local-first works)
+
+Only **place IDs** may be stored indefinitely (refreshed in-app after ~11 months via the free ID-refresh call). Cached lat/lng is auto-deleted after 30 days. Names, photos, and addresses are never persisted — the Lists page re-fetches them live into a memory-only cache. Attribution and photo credits are rendered in-UI.
+
+## Development
+
+```bash
+npm test            # Vitest (115 tests)
+npm run typecheck   # tsc --noEmit
+npm run lint        # eslint
+npm run build       # production build
+```
+
+Stack: Next.js (App Router) · TypeScript · Tailwind v4 · shadcn/ui (Base UI) · Motion · Dexie · Zustand · Zod · Vitest. Key modules: pure fare engine (`src/lib/fare/`), deck builder (`src/lib/deck/`), ToS-shaped storage (`src/lib/db/`), API proxy (`src/app/api/`, `src/lib/server/`).
+
+## Updating fares
+
+Fare matrices change (LTFRB petitions are pending as of July 2026). They live in one JSON file — see [CONTRIBUTING.md](CONTRIBUTING.md) for the update process. Estimates are just that: actual fares vary with surge, traffic, promos, and tolls.
+
+## Name credits
+
+Runner-up names we loved: **Sulyap** ("a glance" — what a swipe is) and **Laag** (Bisaya for wandering). "Libot" won for national reach and a clean namespace.
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).

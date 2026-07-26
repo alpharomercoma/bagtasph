@@ -16,7 +16,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { exportBackup, importBackup } from "@/lib/db/backup";
 import { getDb } from "@/lib/db/db";
@@ -164,9 +164,12 @@ export function SettingsScreen() {
 
       <section className="space-y-2">
         <SectionTitle>About</SectionTitle>
-        <Button variant="ghost" size="sm" className="-ml-2" render={<Link href="/about" />}>
+        <Link
+          href="/about"
+          className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2")}
+        >
           <Info className="size-4" /> About Libot, fares & data sources
-        </Button>
+        </Link>
       </section>
     </div>
   );

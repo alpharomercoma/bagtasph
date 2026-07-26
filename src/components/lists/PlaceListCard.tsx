@@ -1,7 +1,8 @@
 "use client";
 
 import { ExternalLink, MapPinCheck, RotateCcw, Trash2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { SwipeRecord } from "@/lib/db/db";
 import type { PlaceLite, Verdict } from "@/lib/types";
@@ -64,17 +65,15 @@ export function PlaceListCard({
       </div>
 
       <div className="flex shrink-0 items-center gap-1">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="size-8"
+        <a
+          href={mapsHref(record, hydrated)}
+          target="_blank"
+          rel="noreferrer"
           aria-label="Open in Google Maps"
-          render={
-            <a href={mapsHref(record, hydrated)} target="_blank" rel="noreferrer" />
-          }
+          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-8")}
         >
           <ExternalLink className="size-4" />
-        </Button>
+        </a>
         {record.verdict === "wishlist" ? (
           <Button
             variant="ghost"
