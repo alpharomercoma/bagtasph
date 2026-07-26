@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Figtree, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { AppBoot } from "@/components/shared/AppBoot";
 import { AppNav } from "@/components/shared/AppNav";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -42,6 +43,7 @@ export default function RootLayout({
       className={`dark ${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="flex min-h-dvh flex-col bg-background text-foreground">
+        <AppBoot />
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col pb-16">{children}</div>
         <AppNav />
         <Toaster position="top-center" />

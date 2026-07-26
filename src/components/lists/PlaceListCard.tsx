@@ -70,7 +70,6 @@ export function PlaceListCard({
           className="size-8"
           aria-label="Open in Google Maps"
           render={
-            // eslint-disable-next-line jsx-a11y/anchor-has-content -- content injected by render prop
             <a href={mapsHref(record, hydrated)} target="_blank" rel="noreferrer" />
           }
         >
