@@ -17,7 +17,8 @@ All your data — swipes, lists, notes — lives in **your browser** (IndexedDB)
 
 - 📍 Uses your location (or a manual city pick — Manila, QC, Makati, BGC, Cebu, CDO, Davao, Baguio, Iloilo…)
 - 🎛️ Filters: max distance (1–50 km) and category groups (cafés, food, malls, arcades, parks, museums, sights, nightlife, movies, wellness, books) — always visible in a rail on desktop, one tap away in a sheet on mobile
-- 🔎 Free-text deck search ("silog", "karaoke", "board game cafe") powered by Google Text Search
+- 🔎 Free-text deck search ("silog", "karaoke", "board game cafe") powered by Google Text Search, following Google's own pagination so results go past the API's 20-per-page cap
+- 🕸️ Category browsing uses a 6-tier grid/sector search (Google's documented workaround for the Nearby Search 20-result cap) so refills keep surfacing new places instead of exhausting after 20
 - ⭐ Desktop shows live Google ratings & reviews for the top card while you swipe
 - 🧾 Fare estimates as ranges (base → surge-capped), from a versioned, community-updatable [fare config](src/config/fares/fare-config.v1.json)
 - 📚 Lists page with per-verdict tabs, "open in Google Maps" links, move/remove actions
