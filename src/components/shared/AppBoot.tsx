@@ -22,8 +22,8 @@ export function AppBoot() {
 
   if (online) return null;
   return (
-    <div className="fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-2 bg-destructive py-1.5 text-xs font-medium text-background lg:left-60">
-      <WifiOff className="size-3.5" /> Offline ka — lists still work, new places won&apos;t load
+    <div className="fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-2 bg-destructive py-1.5 text-xs font-medium text-background lg:left-16">
+      <WifiOff className="size-3.5" /> Offline ka. Lists still work, new places won&apos;t load
     </div>
   );
 }

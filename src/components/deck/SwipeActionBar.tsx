@@ -34,7 +34,7 @@ export function SwipeActionBar({
         className="size-14 rounded-full border-2 border-pass text-pass hover:bg-pass/10"
         onClick={() => onSwipe("passed")}
         disabled={disabled}
-        aria-label="Hindi — pass on this place"
+        aria-label="Hindi, pass on this place"
         title="Pass (←)"
       >
         <X className="size-6" />
@@ -45,7 +45,7 @@ export function SwipeActionBar({
         className="size-14 rounded-full border-2 border-been text-been hover:bg-been/10"
         onClick={() => onSwipe("visited")}
         disabled={disabled}
-        aria-label="Napuntahan na — mark as visited"
+        aria-label="Napuntahan na, mark as visited"
         title="Been there (↑)"
       >
         <MapPinCheck className="size-6" />
@@ -55,7 +55,7 @@ export function SwipeActionBar({
         className="size-16 rounded-full bg-want text-primary-foreground shadow-lg shadow-want/25 hover:bg-want/90"
         onClick={() => onSwipe("wishlist")}
         disabled={disabled}
-        aria-label="Gusto ko — save to my list"
+        aria-label="Gusto ko, save to my list"
         title="Want to go (→)"
       >
         <Heart className="size-7 fill-current" />

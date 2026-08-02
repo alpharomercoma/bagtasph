@@ -127,9 +127,9 @@ export function SwipeCard({
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2 p-4 pt-3">
+        <div className="flex flex-1 flex-col justify-evenly gap-3 p-4 pt-3">
           <TravelTimesRow info={info} status={status} />
-          <div className="mt-auto space-y-2">
+          <div className="space-y-2.5">
             <div className="border-t border-dashed border-border/80" role="separator" aria-hidden />
             <FareEstimatesRow info={info} status={status} />
           </div>

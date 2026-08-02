@@ -102,6 +102,7 @@ interface GoogleReview {
   rating?: number;
   text?: { text?: string };
   relativePublishTimeDescription?: string;
+  publishTime?: string;
   authorAttribution?: { displayName?: string; uri?: string };
 }
 
@@ -132,6 +133,7 @@ export async function placeInsightsUpstream(
       rating: r.rating,
       text: r.text?.text,
       relativeTime: r.relativePublishTimeDescription,
+      publishTime: r.publishTime,
     })),
   };
 }

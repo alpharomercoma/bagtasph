@@ -12,16 +12,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 const fareConfig = loadFareConfig();
 
 function pesos(range: FareRange): string {
-  return range.min === range.max ? `₱${range.min}` : `₱${range.min}–${range.max}`;
+  return range.min === range.max ? `₱${range.min}` : `₱${range.min}-${range.max}`;
 }
 
 function FareLine({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] leading-snug lg:text-xs">
+    <div className="flex items-baseline justify-between gap-2 font-mono text-xs leading-relaxed">
       <span className="truncate text-muted-foreground">{label}</span>
       <span className="whitespace-nowrap">
         {value}
-        {note && <span className="ml-1 text-[9px] text-muted-foreground lg:text-[10px]">{note}</span>}
+        {note && <span className="ml-1 text-[10px] text-muted-foreground">{note}</span>}
       </span>
     </div>
   );
@@ -48,7 +48,7 @@ export function FareEstimatesRow({ info, status }: { info?: TravelInfo; status: 
   }
 
   return (
-    <div className="space-y-0.5">
+    <div className="space-y-1.5">
       {fares.moto && (
         <FareLine label="🛵 Angkas · JoyRide · Move It" value={pesos(fares.moto.fare)} />
       )}
@@ -60,7 +60,7 @@ export function FareEstimatesRow({ info, status }: { info?: TravelInfo; status: 
         />
       )}
       {fares.indrive && <FareLine label="🚙 InDrive" value={pesos(fares.indrive.fare)} note="bid" />}
-      <p className="pt-0.5 text-[9px] leading-tight text-muted-foreground lg:text-[10px]">
+      <p className="pt-1 text-[10px] leading-snug text-muted-foreground">
         Estimates · LTFRB fare matrices as of Jul 2026 · surge & traffic vary
       </p>
     </div>

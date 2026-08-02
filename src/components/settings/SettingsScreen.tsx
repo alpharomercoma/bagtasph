@@ -62,7 +62,7 @@ export function SettingsScreen() {
   async function handleImport(file: File) {
     try {
       const result = await importBackup(getDb(), JSON.parse(await file.text()));
-      toast.success(`Import done — ${result.added} added, ${result.skipped} kept as-is`);
+      toast.success(`Import done: ${result.added} added, ${result.skipped} kept as-is`);
     } catch {
       toast.error("That file isn't a valid Libot backup");
     }
@@ -120,7 +120,7 @@ export function SettingsScreen() {
         <SectionTitle>Your data</SectionTitle>
         <p className="text-xs text-muted-foreground">
           {counts
-            ? `${counts.wishlist} pupuntahan · ${counts.visited} napuntahan · ${counts.passed} nilaktawan — all stored only on this device.`
+            ? `${counts.wishlist} pupuntahan · ${counts.visited} napuntahan · ${counts.passed} nilaktawan. All stored on this device only.`
             : "Everything is stored only on this device."}
         </p>
         <div className="flex flex-wrap gap-2">
@@ -154,7 +154,7 @@ export function SettingsScreen() {
               <AlertDialogHeader>
                 <AlertDialogTitle>Burahin lahat?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This deletes every swipe, list and note stored in this browser. There&apos;s no undo —
+                  This deletes every swipe, list and note stored in this browser. There&apos;s no undo, so
                   export a backup first if you want to keep them.
                 </AlertDialogDescription>
               </AlertDialogHeader>

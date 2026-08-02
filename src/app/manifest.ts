@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Libot — your city, one swipe at a time",
+    name: "Libot: your city, one swipe at a time",
     short_name: "Libot",
     description:
       "Swipe through interesting places near you in the Philippines, with travel times and moto-taxi/car fare estimates.",

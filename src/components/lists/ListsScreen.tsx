@@ -15,19 +15,19 @@ const TABS: { verdict: Verdict; label: string; emoji: string; empty: string }[] 
     verdict: "wishlist",
     label: "Pupuntahan",
     emoji: "🧡",
-    empty: "Wala pa dito — swipe right ka muna sa mga gusto mo!",
+    empty: "Wala pa dito. Swipe right ka muna sa mga gusto mo!",
   },
   {
     verdict: "visited",
     label: "Napuntahan",
     emoji: "📍",
-    empty: "Wala pa dito — mark places you've been with a swipe up.",
+    empty: "Wala pa dito. Mark places you've been with a swipe up.",
   },
   {
     verdict: "passed",
     label: "Nilaktawan",
     emoji: "🙅",
-    empty: "Wala pa dito — left-swiped places land here.",
+    empty: "Wala pa dito. Left-swiped places land here.",
   },
 ];
 

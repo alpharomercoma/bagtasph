@@ -39,6 +39,7 @@ export interface ReviewLite {
   rating?: number;
   text?: string;
   relativeTime?: string;
+  publishTime?: string;
 }
 
 /** Ratings/reviews for the desktop insight panel — live-only, session-cached. */

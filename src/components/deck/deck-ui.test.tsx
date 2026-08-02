@@ -133,7 +133,7 @@ describe("SwipeScreen", () => {
     await screen.findByText(/12 ?min/);
     await screen.findByText(/26 ?min/);
     // moto NCR 5 km → ₱80–120; car sedan 6 km / 20 min → ₱195 base (Grab + InDrive lines)
-    await screen.findByText(/₱80–120/);
+    await screen.findByText(/₱80-120/);
     expect((await screen.findAllByText(/₱195/)).length).toBeGreaterThan(0);
     // derived bike labeled as estimate
     expect(screen.getAllByText(/est\./i).length).toBeGreaterThan(0);

@@ -36,7 +36,7 @@ export function DeckEmptyState({
       </span>
       <p className="font-display text-lg font-semibold">Walang makita dito</p>
       <p className="text-sm text-muted-foreground">
-        You may have swiped everything nearby — or the filters are too tight.
+        You may have swiped everything nearby, or the filters are too tight.
       </p>
       <div className="flex gap-2">
         <Button onClick={onWidenFilters}>Widen filters</Button>
@@ -79,7 +79,7 @@ export function LocationDeniedState({ onPickCity }: { onPickCity: () => void }) 
       </span>
       <p className="font-display text-lg font-semibold">Saan ka banda?</p>
       <p className="text-sm text-muted-foreground">
-        Location is off — pick a starting point instead. Walang GPS na kailangan.
+        Location is off. Pick a starting point instead. Walang GPS na kailangan.
       </p>
       <Button onClick={onPickCity}>Choose a city</Button>
     </StateShell>

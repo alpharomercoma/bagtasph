@@ -24,7 +24,7 @@ function ModeCell({ emoji, label, metrics }: { emoji: string; label: string; met
           )}
         </span>
       ) : (
-        <span className="font-mono text-[11px] text-muted-foreground lg:text-xs">—</span>
+        <span className="font-mono text-[11px] text-muted-foreground lg:text-xs">n/a</span>
       )}
     </div>
   );

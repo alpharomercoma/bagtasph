@@ -79,7 +79,7 @@ export function PlaceListCard({
             variant="ghost"
             size="icon"
             className="size-11 text-been"
-            aria-label="Napuntahan ko na — mark as visited"
+            aria-label="Napuntahan ko na, mark as visited"
             title="Mark as visited"
             onClick={() => onMove("visited")}
           >
