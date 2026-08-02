@@ -8,10 +8,10 @@ beforeEach(() => {
 });
 
 describe("settings store", () => {
-  test("defaults: NCR region, 10 km, all categories enabled, auto location", () => {
+  test("defaults: NCR region, 3 km, all categories enabled, auto location", () => {
     const s = useSettingsStore.getState();
     expect(s.region).toBe("ncr");
-    expect(s.maxKm).toBe(10);
+    expect(s.maxKm).toBe(3);
     expect(s.enabledGroupIds).toEqual(DEFAULT_ENABLED_GROUP_IDS);
     expect(s.locationMode).toBe("auto");
   });

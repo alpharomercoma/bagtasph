@@ -26,7 +26,11 @@ export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
       region: "ncr",
-      maxKm: 10,
+      // Default to a walkable-plus-tricycle-ride radius. PH city/barangay
+      // boundaries are tight (especially in NCR), so a wide default radius
+      // surfaces neighboring cities before the user's own; a 3 km start
+      // keeps the deck local while still leaving the 1-50 km slider free.
+      maxKm: 3,
       enabledGroupIds: DEFAULT_ENABLED_GROUP_IDS,
       locationMode: "auto",
       manualLocation: undefined,
