@@ -58,4 +58,7 @@ export const ALL_INCLUDED_TYPES: string[] = [
   ...new Set(CATEGORY_GROUPS.flatMap((g) => g.includedTypes)),
 ];
 
-export const DEFAULT_ENABLED_GROUP_IDS = CATEGORY_GROUPS.map((g) => g.id);
+// A small curated starting set — first-time users see a focused deck
+// (cafés, food, parks) instead of every category firing at once, and widen
+// from there via the filter chips.
+export const DEFAULT_ENABLED_GROUP_IDS = ["cafes", "food", "parks"];
