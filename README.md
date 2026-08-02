@@ -15,7 +15,9 @@ All your data — swipes, lists, notes — lives in **your browser** (IndexedDB)
 ## Features
 
 - 📍 Uses your location (or a manual city pick — Manila, QC, Makati, BGC, Cebu, CDO, Davao, Baguio, Iloilo…)
-- 🎛️ Filters: max distance (1–50 km) and category groups (cafés, food, malls, arcades, parks, museums, sights, nightlife, movies, wellness, books)
+- 🎛️ Filters: max distance (1–50 km) and category groups (cafés, food, malls, arcades, parks, museums, sights, nightlife, movies, wellness, books) — always visible in a rail on desktop, one tap away in a sheet on mobile
+- 🔎 Free-text deck search ("silog", "karaoke", "board game cafe") powered by Google Text Search
+- ⭐ Desktop shows live Google ratings & reviews for the top card while you swipe
 - 🧾 Fare estimates as ranges (base → surge-capped), from a versioned, community-updatable [fare config](src/config/fares/fare-config.v1.json)
 - 📚 Lists page with per-verdict tabs, "open in Google Maps" links, move/remove actions
 - 💾 Export/import your data as JSON; clear everything anytime
@@ -44,6 +46,8 @@ The key stays server-side: the browser talks only to Next.js route handlers that
 | Travel times (motorcycle) | Compute Routes Enterprise ($15/1k) | 1,000 | 1 call per top card; falls back to drive×0.85 when exhausted |
 | Card photos | Place Details Photos ($7/1k) | 1,000 | 1 per card viewed |
 | Lists rehydration | Place Details Essentials ($5/1k) | 10,000 | batched, session-cached |
+| Text search deck | Text Search Pro ($32/1k) | 5,000 | one call per search |
+| Ratings & reviews | Place Details Enterprise + Atmosphere ($40/1k) | 1,000 | top card on desktop only, session-cached |
 
 Fine for personal or small-group use. For a public deployment, set **per-SKU quota caps and billing alerts** in the Google Cloud console — the app's rate limiter is best-effort on serverless. Bicycle routing isn't available in the PH, so bike times are always local estimates (labeled "est.").
 
