@@ -40,7 +40,9 @@ export function FilterSheet({
       <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-3xl">
         <SheetHeader>
           <SheetTitle className="font-display">Anong trip mo?</SheetTitle>
-          <SheetDescription>Tune what shows up in your deck.</SheetDescription>
+          <SheetDescription>
+            Tune what shows up in your deck. Distance and category changes apply automatically.
+          </SheetDescription>
         </SheetHeader>
 
         <div className="space-y-6 px-4 pb-2">
@@ -54,14 +56,8 @@ export function FilterSheet({
         </div>
 
         <SheetFooter className="px-4 pb-6">
-          <Button
-            className="w-full"
-            onClick={() => {
-              onOpenChange(false);
-              onApply();
-            }}
-          >
-            Apply filters
+          <Button className="w-full" onClick={() => onOpenChange(false)}>
+            Done
           </Button>
         </SheetFooter>
       </SheetContent>

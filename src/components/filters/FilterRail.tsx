@@ -4,7 +4,11 @@ import { Button } from "@/components/ui/button";
 import { BrandStripe } from "@/components/shared/BrandStripe";
 import { FilterControls } from "./FilterControls";
 
-/** Desktop-only always-visible filters — no sheet needed on a big screen. */
+/**
+ * Desktop-only always-visible filters — no sheet needed on a big screen.
+ * Distance and category changes auto-apply a beat after you stop adjusting;
+ * the button below is a manual reroll, not a required "apply" step.
+ */
 export function FilterRail({ onApply }: { onApply: () => void }) {
   return (
     <aside
@@ -16,8 +20,8 @@ export function FilterRail({ onApply }: { onApply: () => void }) {
         <BrandStripe />
       </div>
       <FilterControls idPrefix="rail-" />
-      <Button size="sm" onClick={onApply}>
-        I-refresh ang deck
+      <Button size="sm" variant="outline" onClick={onApply}>
+        Refresh deck
       </Button>
     </aside>
   );

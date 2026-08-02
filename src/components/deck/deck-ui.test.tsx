@@ -2,6 +2,8 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { createDeckStore, type DeckDeps } from "@/stores/deck-store";
+import { DEFAULT_ENABLED_GROUP_IDS } from "@/lib/deck/categories";
+import { useSettingsStore } from "@/stores/settings-store";
 import type { PlaceLite } from "@/lib/types";
 import { SwipeScreen } from "./SwipeScreen";
 
@@ -44,7 +46,10 @@ function makeDeps(overrides: Partial<DeckDeps> = {}): DeckDeps {
       undoSwipe: vi.fn().mockResolvedValue(undefined),
       getSwipedPlaceIds: vi.fn().mockResolvedValue(new Set<string>()),
     },
-    getSettings: () => ({ maxKm: 10, enabledGroupIds: ["cafes"] }),
+    getSettings: () => {
+      const { maxKm, enabledGroupIds, searchQuery } = useSettingsStore.getState();
+      return { maxKm, enabledGroupIds, searchQuery };
+    },
     ...overrides,
   };
 }
@@ -72,6 +77,15 @@ beforeEach(() => {
     }),
   );
   localStorage.clear();
+  useSettingsStore.setState({
+    maxKm: 10, // generous radius so PLACES fixture offsets (up to 4.44 km) all qualify
+    enabledGroupIds: DEFAULT_ENABLED_GROUP_IDS,
+    searchQuery: "",
+    region: "ncr",
+    locationMode: "auto",
+    manualLocation: undefined,
+    manualLocationLabel: undefined,
+  });
 });
 
 afterEach(() => {
@@ -152,6 +166,48 @@ describe("SwipeScreen", () => {
     render(<SwipeScreen store={store} />);
     await screen.findByText(/walang makita/i);
     expect(screen.getByText(/widen/i)).toBeInTheDocument();
+  });
+
+  test("toggling a category chip auto-refreshes the deck without pressing a button", async () => {
+    const deps = makeDeps();
+    const store = createDeckStore(deps);
+    const searchNearby = vi.mocked(deps.searchNearby);
+    render(<SwipeScreen store={store} />);
+    await screen.findByText("Kape Kalye");
+    const callsBefore = searchNearby.mock.calls.length;
+
+    await userEvent.click(screen.getByRole("button", { name: "Filters" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Food trip" }));
+
+    await waitFor(
+      () => {
+        expect(searchNearby.mock.calls.length).toBeGreaterThan(callsBefore);
+      },
+      { timeout: 2000 },
+    );
+    // one fresh call per still-enabled group, none of them for "food"
+    const newCalls = searchNearby.mock.calls.slice(callsBefore);
+    expect(newCalls.length).toBe(DEFAULT_ENABLED_GROUP_IDS.length - 1);
+  });
+
+  test("moving the distance slider auto-refreshes the deck without pressing a button", async () => {
+    const deps = makeDeps();
+    const store = createDeckStore(deps);
+    const searchNearby = vi.mocked(deps.searchNearby);
+    render(<SwipeScreen store={store} />);
+    await screen.findByText("Kape Kalye");
+    const callsBefore = searchNearby.mock.calls.length;
+
+    useSettingsStore.getState().setMaxKm(9);
+
+    await waitFor(
+      () => {
+        expect(searchNearby.mock.calls.length).toBeGreaterThan(callsBefore);
+      },
+      { timeout: 2000 },
+    );
+    const [lastCall] = searchNearby.mock.calls.at(-1)!;
+    expect(lastCall.radiusMeters).toBe(9000);
   });
 
   test("quota errors show the over-quota state", async () => {

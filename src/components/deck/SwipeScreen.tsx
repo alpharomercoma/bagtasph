@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { MapPin } from "lucide-react";
 import { useStore, type StoreApi } from "zustand";
@@ -38,6 +38,9 @@ export function SwipeScreen({ store = defaultDeckStore }: { store?: StoreApi<Dec
   const locationLabel = useSettingsStore((s) =>
     s.locationMode === "manual" ? s.manualLocationLabel?.replace(" — ", " · ") : undefined,
   );
+
+  const maxKm = useSettingsStore((s) => s.maxKm);
+  const enabledGroupsKey = useSettingsStore((s) => s.enabledGroupIds.join(","));
 
   const { status: geoStatus, request: requestLocation } = useGeolocation();
   const isDesktop = useMediaQuery("(min-width: 1024px)");
@@ -79,6 +82,19 @@ export function SwipeScreen({ store = defaultDeckStore }: { store?: StoreApi<Dec
     const currentOrigin = store.getState().origin;
     if (currentOrigin) void store.getState().initDeck(currentOrigin);
   }, [store]);
+
+  // Auto-apply distance/category filter changes: re-fetch the deck a beat
+  // after the user stops adjusting, so there's nothing to "apply" by hand.
+  // Skips the very first render so mounting doesn't trigger a redundant fetch
+  // alongside the origin-resolution effect above.
+  const filterKey = `${maxKm}:${enabledGroupsKey}`;
+  const filterKeyRef = useRef(filterKey);
+  useEffect(() => {
+    if (filterKeyRef.current === filterKey) return;
+    filterKeyRef.current = filterKey;
+    const timeout = setTimeout(reinit, 500);
+    return () => clearTimeout(timeout);
+  }, [filterKey, reinit]);
 
   useHotkeys({
     ArrowRight: () => triggerSwipe("wishlist"),
