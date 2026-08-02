@@ -32,6 +32,24 @@ export interface DeckCard extends PlaceLite {
   categoryGroupId: string;
 }
 
+/** One Google review, flattened for display. Never persisted (ToS). */
+export interface ReviewLite {
+  author: string;
+  authorUri?: string;
+  rating?: number;
+  text?: string;
+  relativeTime?: string;
+}
+
+/** Ratings/reviews for the desktop insight panel — live-only, session-cached. */
+export interface PlaceInsights {
+  id: string;
+  rating?: number;
+  userRatingCount?: number;
+  editorialSummary?: string;
+  reviews: ReviewLite[];
+}
+
 export interface RouteMetrics {
   distanceKm: number;
   durationMin: number;

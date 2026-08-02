@@ -1,5 +1,11 @@
-import type { LatLng, PlaceLite } from "@/lib/types";
-import { DETAILS_FIELD_MASK, NEARBY_FIELD_MASK, REFRESH_FIELD_MASK } from "./field-masks";
+import type { LatLng, PlaceInsights, PlaceLite } from "@/lib/types";
+import {
+  DETAILS_FIELD_MASK,
+  INSIGHTS_FIELD_MASK,
+  NEARBY_FIELD_MASK,
+  REFRESH_FIELD_MASK,
+  TEXT_SEARCH_FIELD_MASK,
+} from "./field-masks";
 import { googleFetch } from "./google-fetch";
 
 const PLACES_BASE = "https://places.googleapis.com/v1";
@@ -63,6 +69,71 @@ export async function searchNearbyUpstream(
     }),
   });
   return (data.places ?? []).map(flattenPlace);
+}
+
+export async function searchTextUpstream(
+  apiKey: string,
+  params: { query: string; center: LatLng; radiusMeters: number },
+): Promise<PlaceLite[]> {
+  const data = await googleFetch<{ places?: GooglePlace[] }>(`${PLACES_BASE}/places:searchText`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "X-Goog-Api-Key": apiKey,
+      "X-Goog-FieldMask": TEXT_SEARCH_FIELD_MASK,
+    },
+    body: JSON.stringify({
+      textQuery: params.query,
+      locationBias: {
+        circle: {
+          center: { latitude: params.center.lat, longitude: params.center.lng },
+          radius: params.radiusMeters,
+        },
+      },
+      maxResultCount: 20,
+      languageCode: "en",
+      regionCode: "PH",
+    }),
+  });
+  return (data.places ?? []).map(flattenPlace);
+}
+
+interface GoogleReview {
+  rating?: number;
+  text?: { text?: string };
+  relativePublishTimeDescription?: string;
+  authorAttribution?: { displayName?: string; uri?: string };
+}
+
+export async function placeInsightsUpstream(
+  apiKey: string,
+  placeId: string,
+): Promise<PlaceInsights> {
+  const data = await googleFetch<{
+    id: string;
+    rating?: number;
+    userRatingCount?: number;
+    editorialSummary?: { text?: string };
+    reviews?: GoogleReview[];
+  }>(`${PLACES_BASE}/places/${placeId}`, {
+    headers: {
+      "X-Goog-Api-Key": apiKey,
+      "X-Goog-FieldMask": INSIGHTS_FIELD_MASK,
+    },
+  });
+  return {
+    id: data.id,
+    rating: data.rating,
+    userRatingCount: data.userRatingCount,
+    editorialSummary: data.editorialSummary?.text,
+    reviews: (data.reviews ?? []).map((r) => ({
+      author: r.authorAttribution?.displayName ?? "Google user",
+      authorUri: r.authorAttribution?.uri,
+      rating: r.rating,
+      text: r.text?.text,
+      relativeTime: r.relativePublishTimeDescription,
+    })),
+  };
 }
 
 export async function placeDetailsUpstream(apiKey: string, placeId: string): Promise<PlaceLite> {

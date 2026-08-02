@@ -17,11 +17,11 @@ function pesos(range: FareRange): string {
 
 function FareLine({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] leading-snug">
+    <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] leading-snug lg:text-xs">
       <span className="truncate text-muted-foreground">{label}</span>
       <span className="whitespace-nowrap">
         {value}
-        {note && <span className="ml-1 text-[9px] text-muted-foreground">{note}</span>}
+        {note && <span className="ml-1 text-[9px] text-muted-foreground lg:text-[10px]">{note}</span>}
       </span>
     </div>
   );
@@ -60,7 +60,7 @@ export function FareEstimatesRow({ info, status }: { info?: TravelInfo; status: 
         />
       )}
       {fares.indrive && <FareLine label="🚙 InDrive" value={pesos(fares.indrive.fare)} note="bid" />}
-      <p className="pt-0.5 text-[9px] leading-tight text-muted-foreground">
+      <p className="pt-0.5 text-[9px] leading-tight text-muted-foreground lg:text-[10px]">
         Estimates · LTFRB fare matrices as of Jul 2026 · surge & traffic vary
       </p>
     </div>

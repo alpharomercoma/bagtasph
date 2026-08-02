@@ -1,6 +1,6 @@
 import { useStore } from "zustand";
 import { createStore, type StoreApi } from "zustand/vanilla";
-import { searchNearby } from "@/lib/api/places-client";
+import { searchNearby, searchPlacesText } from "@/lib/api/places-client";
 import { buildDeck } from "@/lib/deck/deck-builder";
 import { CATEGORY_GROUPS } from "@/lib/deck/categories";
 import { getDb } from "@/lib/db/db";
@@ -16,12 +16,17 @@ export interface DeckDeps {
     radiusMeters: number;
     includedTypes: string[];
   }) => Promise<PlaceLite[]>;
+  searchText: (params: {
+    query: string;
+    origin: LatLng;
+    radiusMeters: number;
+  }) => Promise<PlaceLite[]>;
   repo: {
     recordSwipe(input: RecordSwipeInput): Promise<void>;
     undoSwipe(placeId: string): Promise<void>;
     getSwipedPlaceIds(): Promise<Set<string>>;
   };
-  getSettings: () => { maxKm: number; enabledGroupIds: string[] };
+  getSettings: () => { maxKm: number; enabledGroupIds: string[]; searchQuery?: string };
 }
 
 export type DeckStatus = "idle" | "loading" | "ready" | "empty" | "error";
@@ -49,9 +54,21 @@ export function createDeckStore(deps: DeckDeps): StoreApi<DeckState> {
     batches: Batch[];
     firstErrorCode?: string;
   }> {
-    const { maxKm, enabledGroupIds } = deps.getSettings();
-    const groups = CATEGORY_GROUPS.filter((g) => enabledGroupIds.includes(g.id));
+    const { maxKm, enabledGroupIds, searchQuery } = deps.getSettings();
     const radiusMeters = Math.min(maxKm * 1000, 50_000);
+
+    // A free-text query replaces category browsing with one Text Search batch.
+    const query = searchQuery?.trim();
+    if (query) {
+      try {
+        const places = await deps.searchText({ query, origin, radiusMeters });
+        return { batches: [{ groupId: "search", places }] };
+      } catch (e) {
+        return { batches: [], firstErrorCode: (e as { code?: string }).code ?? "UNKNOWN" };
+      }
+    }
+
+    const groups = CATEGORY_GROUPS.filter((g) => enabledGroupIds.includes(g.id));
     const results = await Promise.allSettled(
       groups.map(
         async (g): Promise<Batch> => ({
@@ -139,14 +156,15 @@ function repo(): SwipesRepo {
 
 export const deckStore = createDeckStore({
   searchNearby,
+  searchText: searchPlacesText,
   repo: {
     recordSwipe: (input) => repo().recordSwipe(input),
     undoSwipe: (placeId) => repo().undoSwipe(placeId),
     getSwipedPlaceIds: () => repo().getSwipedPlaceIds(),
   },
   getSettings: () => {
-    const { maxKm, enabledGroupIds } = useSettingsStore.getState();
-    return { maxKm, enabledGroupIds };
+    const { maxKm, enabledGroupIds, searchQuery } = useSettingsStore.getState();
+    return { maxKm, enabledGroupIds, searchQuery };
   },
 });
 

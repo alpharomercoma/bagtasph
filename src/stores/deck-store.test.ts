@@ -19,6 +19,7 @@ function place(id: string, latOffset = 0.01): PlaceLite {
 function makeDeps(overrides: Partial<DeckDeps> = {}): DeckDeps {
   return {
     searchNearby: vi.fn().mockResolvedValue([place("a"), place("b"), place("c")]),
+    searchText: vi.fn().mockResolvedValue([]),
     repo: {
       recordSwipe: vi.fn().mockResolvedValue(undefined),
       undoSwipe: vi.fn().mockResolvedValue(undefined),
@@ -40,6 +41,22 @@ describe("deck store", () => {
     expect(deps.searchNearby).toHaveBeenCalledWith(
       expect.objectContaining({ origin: ORIGIN, radiusMeters: 10_000 }),
     );
+  });
+
+  test("initDeck uses text search instead of categories when a query is set", async () => {
+    const deps = makeDeps({
+      searchText: vi.fn().mockResolvedValue([place("s1"), place("s2", 0.02)]),
+      getSettings: () => ({ maxKm: 10, enabledGroupIds: ["cafes"], searchQuery: "karaoke" }),
+    });
+    const store = createDeckStore(deps);
+    await store.getState().initDeck(ORIGIN);
+    expect(deps.searchText).toHaveBeenCalledWith({
+      query: "karaoke",
+      origin: ORIGIN,
+      radiusMeters: 10_000,
+    });
+    expect(deps.searchNearby).not.toHaveBeenCalled();
+    expect(store.getState().cards.map((c) => c.id)).toEqual(["s1", "s2"]);
   });
 
   test("initDeck excludes already-swiped places", async () => {

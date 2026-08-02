@@ -1,6 +1,6 @@
-import { hydrationCache } from "@/lib/cache/caches";
+import { hydrationCache, insightsCache } from "@/lib/cache/caches";
 import type { SessionCache } from "@/lib/cache/session-cache";
-import type { LatLng, PlaceLite } from "@/lib/types";
+import type { LatLng, PlaceInsights, PlaceLite } from "@/lib/types";
 import { postJson } from "./http";
 
 const DETAILS_CHUNK_SIZE = 10;
@@ -45,6 +45,29 @@ export async function getPlaceDetailsBatch(
     }
   }
   return result;
+}
+
+export async function searchPlacesText(params: {
+  query: string;
+  origin: LatLng;
+  radiusMeters: number;
+}): Promise<PlaceLite[]> {
+  const data = await postJson<{ places: PlaceLite[] }>("/api/places/search", {
+    query: params.query,
+    lat: params.origin.lat,
+    lng: params.origin.lng,
+    radiusMeters: params.radiusMeters,
+  });
+  return data.places;
+}
+
+export function getPlaceInsights(
+  placeId: string,
+  cache: SessionCache<PlaceInsights> = insightsCache,
+): Promise<PlaceInsights> {
+  return cache.getOrCreate(placeId, () =>
+    postJson<PlaceInsights>("/api/places/insights", { placeId }),
+  );
 }
 
 export function refreshPlaceId(id: string): Promise<{ id: string } | { status: "NOT_FOUND" }> {

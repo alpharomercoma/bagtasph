@@ -28,6 +28,22 @@ export const DETAILS_FIELD_MASK = [
   "googleMapsUri",
 ].join(",");
 
+/**
+ * Ratings + reviews for the desktop insight panel — Enterprise + Atmosphere
+ * SKU (1,000 free calls/month). Only ever requested for the top deck card and
+ * session-cached client-side, so spend stays bounded.
+ */
+export const INSIGHTS_FIELD_MASK = [
+  "id",
+  "rating",
+  "userRatingCount",
+  "editorialSummary",
+  "reviews",
+].join(",");
+
+/** Text Search stays on the same Pro-tier field shape as Nearby. */
+export const TEXT_SEARCH_FIELD_MASK = NEARBY_FIELD_MASK;
+
 /** A place-ID-only Details request is the free ID-refresh SKU. */
 export const REFRESH_FIELD_MASK = "id";
 

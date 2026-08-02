@@ -15,9 +15,11 @@ import { Button } from "@/components/ui/button";
 import { GoogleAttribution } from "@/components/shared/GoogleAttribution";
 import { FilterSheet } from "@/components/filters/FilterSheet";
 import { ManualLocationDialog } from "@/components/location/ManualLocationDialog";
+import { FilterRail } from "@/components/filters/FilterRail";
+import { DeckSearchBar } from "@/components/filters/DeckSearchBar";
 import { SwipeCard } from "./SwipeCard";
 import { SwipeActionBar } from "./SwipeActionBar";
-import { PlaceDetailPanel } from "./PlaceDetailPanel";
+import { InsightsPanel } from "./InsightsPanel";
 import {
   DeckEmptyState,
   DeckErrorState,
@@ -87,7 +89,7 @@ export function SwipeScreen({ store = defaultDeckStore }: { store?: StoreApi<Dec
     status === "idle" && (geoStatus === "denied" || geoStatus === "unavailable");
 
   return (
-    <div className="flex h-full flex-1 flex-col px-4 pt-3 lg:grid lg:grid-cols-[minmax(0,1fr)_460px_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8 lg:px-8 lg:pt-6">
+    <div className="flex h-full flex-1 flex-col px-4 pt-3 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-[minmax(260px,320px)_minmax(420px,480px)_minmax(300px,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:justify-center lg:gap-x-8 lg:px-8 lg:pt-6">
       <header className="flex items-center justify-between gap-2 pb-3 lg:col-start-2 lg:row-start-1 lg:justify-end">
         <h1 className="font-display text-2xl font-extrabold lowercase tracking-tight text-primary lg:hidden">
           libot
@@ -156,9 +158,15 @@ export function SwipeScreen({ store = defaultDeckStore }: { store?: StoreApi<Dec
       </div>
 
       {isDesktop && (
-        <div className="lg:sticky lg:top-6 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100dvh-3rem)] lg:max-w-105 lg:overflow-y-auto">
-          <PlaceDetailPanel card={cards[0]} origin={origin} />
-        </div>
+        <>
+          <div className="hidden lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto">
+            <FilterRail onApply={reinit} />
+          </div>
+          <div className="hidden flex-col gap-4 lg:sticky lg:top-6 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:flex lg:max-h-[calc(100dvh-3rem)] lg:max-w-md lg:overflow-y-auto">
+            <DeckSearchBar onApply={reinit} />
+            <InsightsPanel card={cards[0]} />
+          </div>
+        </>
       )}
 
       <ManualLocationDialog

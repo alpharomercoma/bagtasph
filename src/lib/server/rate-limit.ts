@@ -41,6 +41,8 @@ export const DEFAULT_LIMITS: Record<string, BucketConfig> = {
   // all are on) — allow two full rebuilds per minute plus margin.
   nearby: { limit: 24, windowMs: 60_000 },
   details: { limit: 30, windowMs: 60_000 },
+  insights: { limit: 20, windowMs: 60_000 },
+  search: { limit: 12, windowMs: 60_000 },
   photo: { limit: 60, windowMs: 60_000 },
   routes: { limit: 30, windowMs: 60_000 },
 };

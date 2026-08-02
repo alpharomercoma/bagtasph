@@ -38,6 +38,7 @@ const fetchMock = vi.fn();
 function makeDeps(overrides: Partial<DeckDeps> = {}): DeckDeps {
   return {
     searchNearby: vi.fn().mockResolvedValue(PLACES),
+    searchText: vi.fn().mockResolvedValue([]),
     repo: {
       recordSwipe: vi.fn().mockResolvedValue(undefined),
       undoSwipe: vi.fn().mockResolvedValue(undefined),

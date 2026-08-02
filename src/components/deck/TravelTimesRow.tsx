@@ -16,15 +16,15 @@ function ModeCell({ emoji, label, metrics }: { emoji: string; label: string; met
       <span aria-hidden>{emoji}</span>
       <span className="sr-only">{label}</span>
       {metrics ? (
-        <span className="whitespace-nowrap font-mono text-[11px] leading-tight">
+        <span className="whitespace-nowrap font-mono text-[11px] leading-tight lg:text-xs">
           {metrics.rough ? "~" : ""}
           {formatMinutes(metrics.durationMin)}
           {metrics.estimated && (
-            <span className="ml-0.5 text-[9px] uppercase text-muted-foreground">est.</span>
+            <span className="ml-0.5 text-[9px] uppercase text-muted-foreground lg:text-[10px]">est.</span>
           )}
         </span>
       ) : (
-        <span className="font-mono text-[11px] text-muted-foreground">—</span>
+        <span className="font-mono text-[11px] text-muted-foreground lg:text-xs">—</span>
       )}
     </div>
   );
@@ -52,7 +52,7 @@ export function TravelTimesRow({ info, status }: { info?: TravelInfo; status: Tr
         <ModeCell emoji="🚗" label="Car" metrics={info.drive} />
       </div>
       {info.warnings.length > 0 && (
-        <p className="mt-1 truncate px-1 text-[9px] text-muted-foreground" title={info.warnings.join(" · ")}>
+        <p className="mt-1 truncate px-1 text-[9px] text-muted-foreground lg:text-[10px]" title={info.warnings.join(" · ")}>
           ⚠︎ {info.warnings[0]}
         </p>
       )}
