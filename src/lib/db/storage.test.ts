@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import { LibotDB } from "./db";
+import { BagtasDB } from "./db";
 import { createSwipesRepo } from "./swipes-repo";
 import { sweepExpiredCoords, refreshStalePlaceIds } from "./maintenance";
 import { exportBackup, importBackup } from "./backup";
@@ -7,11 +7,11 @@ import { exportBackup, importBackup } from "./backup";
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.UTC(2026, 6, 26);
 
-let db: LibotDB;
+let db: BagtasDB;
 let repo: ReturnType<typeof createSwipesRepo>;
 
 beforeEach(() => {
-  db = new LibotDB(`libot-test-${Math.random().toString(36).slice(2)}`);
+  db = new BagtasDB(`bagtas-test-${Math.random().toString(36).slice(2)}`);
   repo = createSwipesRepo(db);
 });
 

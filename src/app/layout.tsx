@@ -25,7 +25,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Libot: your city, one swipe at a time",
+  title: "Bagtas: your city, one swipe at a time",
   description:
     "Swipe through interesting places near you in the Philippines. Track where you've been, see travel times and Angkas/Grab fare estimates. No sign-in, your data stays on your device.",
 };

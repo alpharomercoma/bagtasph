@@ -1,4 +1,4 @@
-# Contributing to Libot
+# Contributing to Bagtas
 
 Salamat! Contributions are welcome — especially fare updates and PH place knowledge.
 

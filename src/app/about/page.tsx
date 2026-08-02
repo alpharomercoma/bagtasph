@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Libot",
+  title: "About Bagtas",
 };
 
 export default function AboutPage() {
@@ -9,12 +9,13 @@ export default function AboutPage() {
     <article className="w-full flex-1 space-y-6 px-4 pt-3 pb-8 text-sm leading-relaxed lg:mx-auto lg:max-w-2xl lg:px-8 lg:pt-6">
       <header>
         <h1 className="font-display text-2xl font-extrabold lowercase tracking-tight text-primary">
-          about libot
+          about bagtas
         </h1>
         <p className="mt-2 text-muted-foreground">
-          <em>Maglibot</em> (Tagalog): to roam around. Libot is a free, open-source app for bored
-          Filipinos who want to explore their own city. Swipe through nearby places, save the ones
-          you want to visit, and keep track of where you&apos;ve been.
+          <em>Bagtas</em> (Tagalog): a trail through rough country; to journey across it with
+          effort. Bagtas is a free, open-source app for bored Filipinos who want to explore their
+          own city. Swipe through nearby places, save the ones you want to visit, and keep track
+          of where you&apos;ve been.
         </p>
       </header>
 

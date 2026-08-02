@@ -1,5 +1,5 @@
 import type { LatLng, Verdict } from "@/lib/types";
-import type { LibotDB, SwipeRecord } from "./db";
+import type { BagtasDB, SwipeRecord } from "./db";
 
 export interface RecordSwipeInput {
   placeId: string;
@@ -8,7 +8,7 @@ export interface RecordSwipeInput {
   note?: string;
 }
 
-export function createSwipesRepo(db: LibotDB) {
+export function createSwipesRepo(db: BagtasDB) {
   return {
     async recordSwipe(input: RecordSwipeInput, now = Date.now()): Promise<void> {
       const existing = await db.swipes.get(input.placeId);

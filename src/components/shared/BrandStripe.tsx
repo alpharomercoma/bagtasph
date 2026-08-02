@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Libot's signature detail: a thin "sunset over the sea" stripe (mango fading
+ * Bagtas's signature detail: a thin "sunset over the sea" stripe (mango fading
  * into sea teal), echoing jeepney trim. Used under wordmarks and on panel tops.
  */
 export function BrandStripe({ className }: { className?: string }) {

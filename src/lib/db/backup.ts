@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { LibotDB } from "./db";
+import type { BagtasDB } from "./db";
 
 const BackupSwipeSchema = z.object({
   placeId: z.string().min(1),
@@ -24,7 +24,7 @@ export type Backup = z.infer<typeof BackupSchema>;
  * Exports the user's own data only — cached Google coords are stripped
  * (re-derivable, and must not be redistributed).
  */
-export async function exportBackup(db: LibotDB, now = Date.now()): Promise<Backup> {
+export async function exportBackup(db: BagtasDB, now = Date.now()): Promise<Backup> {
   const records = await db.swipes.toArray();
   return {
     schemaVersion: 1,
@@ -45,7 +45,7 @@ export async function exportBackup(db: LibotDB, now = Date.now()): Promise<Backu
 }
 
 export async function importBackup(
-  db: LibotDB,
+  db: BagtasDB,
   payload: unknown,
 ): Promise<{ added: number; skipped: number }> {
   const backup = BackupSchema.parse(payload);

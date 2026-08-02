@@ -112,7 +112,7 @@ export function SwipeScreen({ store = defaultDeckStore }: { store?: StoreApi<Dec
       <header className="flex items-center justify-between gap-2 pb-3 lg:col-start-2 lg:row-start-1 lg:justify-end">
         <div className="lg:hidden">
           <h1 className="font-display text-2xl font-extrabold lowercase tracking-tight text-primary">
-            libot
+            bagtas
           </h1>
           <BrandStripe className="mt-0.5" />
         </div>

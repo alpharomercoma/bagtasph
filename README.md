@@ -1,8 +1,8 @@
-# Libot 🛺
+# Bagtas 🛺
 
-**Your city, one swipe at a time.** *Ma-bored ka? Maglibot ka.*
+**Your city, one swipe at a time.** *Ma-bored ka? Mag-bagtas ka.*
 
-Libot (Tagalog: *maglibot* — to roam around) is an open-source, no-sign-in, **local-first** web app for discovering interesting places near you in the Philippines. It shows nearby spots as a Tinder-style deck:
+Bagtas (Tagalog: a trail through rough country; to journey across it) is an open-source, no-sign-in, **local-first** web app for discovering interesting places near you in the Philippines. It shows nearby spots as a Tinder-style deck:
 
 - **Swipe right** → *Gusto ko!* Save it to your **Pupuntahan** (want to go) list
 - **Swipe left** → *Hindi.* Pass, don't show again
@@ -31,7 +31,7 @@ All your data — swipes, lists, notes — lives in **your browser** (IndexedDB)
 You need a Google Maps Platform API key with **Places API (New)** and **Routes API** enabled.
 
 ```bash
-git clone <this repo> && cd libot
+git clone <this repo> && cd bagtasph
 npm install
 cp .env.example .env.local     # put your key in GOOGLE_MAPS_API_KEY
 npm run dev                    # http://localhost:3000
@@ -75,7 +75,7 @@ Fare matrices change (LTFRB petitions are pending as of July 2026). They live in
 
 ## Name credits
 
-Runner-up names we loved: **Sulyap** ("a glance" — what a swipe is) and **Laag** (Bisaya for wandering). "Libot" won for national reach and a clean namespace.
+Originally launched as "Libot," but `libot.ph` turned out to belong to an unrelated, active resorts/villas booking site — a real collision, not just a taken domain. Renamed to **Bagtas** after verifying no existing app, business, or live site anywhere under that name (checked web search, Google Play/App Store, GitHub, npm, and domain WHOIS/RDAP records directly). Runner-up during the original naming pass: **Sulyap** ("a glance" — what a swipe is).
 
 ## License
 

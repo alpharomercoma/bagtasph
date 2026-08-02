@@ -27,10 +27,12 @@ export interface KvEntry {
   value: unknown;
 }
 
-export class LibotDB extends Dexie {
+export class BagtasDB extends Dexie {
   swipes!: Table<SwipeRecord, string>;
   kv!: Table<KvEntry, string>;
 
+  // Storage name stays "libot" (pre-rename) so existing local browser data
+  // isn't orphaned — this is an internal identifier, never shown to users.
   constructor(name = "libot") {
     super(name);
     this.version(1).stores({
@@ -40,9 +42,9 @@ export class LibotDB extends Dexie {
   }
 }
 
-let defaultDb: LibotDB | undefined;
+let defaultDb: BagtasDB | undefined;
 
-export function getDb(): LibotDB {
-  defaultDb ??= new LibotDB();
+export function getDb(): BagtasDB {
+  defaultDb ??= new BagtasDB();
   return defaultDb;
 }

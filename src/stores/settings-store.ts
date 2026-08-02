@@ -51,6 +51,8 @@ export const useSettingsStore = create<SettingsState>()(
       setAutoLocation: () =>
         set({ locationMode: "auto", manualLocation: undefined, manualLocationLabel: undefined }),
     }),
+    // Key stays "libot-settings" (pre-rename) so existing users' saved
+    // filters/theme aren't orphaned — internal identifier, never user-facing.
     { name: "libot-settings" },
   ),
 );

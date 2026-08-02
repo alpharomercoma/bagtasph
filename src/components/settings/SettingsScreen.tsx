@@ -54,7 +54,7 @@ export function SettingsScreen() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `libot-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `bagtas-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Backup downloaded");
@@ -65,7 +65,7 @@ export function SettingsScreen() {
       const result = await importBackup(getDb(), JSON.parse(await file.text()));
       toast.success(`Import done: ${result.added} added, ${result.skipped} kept as-is`);
     } catch {
-      toast.error("That file isn't a valid Libot backup");
+      toast.error("That file isn't a valid Bagtas backup");
     }
   }
 
@@ -178,7 +178,7 @@ export function SettingsScreen() {
           href="/about"
           className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2")}
         >
-          <Info className="size-4" /> About Libot, fares & data sources
+          <Info className="size-4" /> About Bagtas, fares & data sources
         </Link>
       </section>
     </div>

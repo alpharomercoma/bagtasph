@@ -1,4 +1,4 @@
-import type { LibotDB } from "./db";
+import type { BagtasDB } from "./db";
 
 const DAY = 24 * 60 * 60 * 1000;
 /** Google ToS: cached lat/lng must be deleted after 30 consecutive days. */
@@ -8,7 +8,7 @@ const ID_REFRESH_AGE_MS = 11 * 30 * DAY;
 const MAINTENANCE_INTERVAL_MS = DAY;
 const LAST_RUN_KEY = "lastMaintenanceAt";
 
-export async function sweepExpiredCoords(db: LibotDB, now = Date.now()): Promise<number> {
+export async function sweepExpiredCoords(db: BagtasDB, now = Date.now()): Promise<number> {
   return db.swipes
     .where("coordsCachedAt")
     .below(now - COORD_TTL_MS)
@@ -24,7 +24,7 @@ export type RefreshPlaceIdFn = (
 ) => Promise<{ id: string } | { status: "NOT_FOUND" }>;
 
 export async function refreshStalePlaceIds(
-  db: LibotDB,
+  db: BagtasDB,
   opts: { refreshFn: RefreshPlaceIdFn; limit?: number; now?: number },
 ): Promise<void> {
   const now = opts.now ?? Date.now();
@@ -55,7 +55,7 @@ export async function refreshStalePlaceIds(
 
 /** Runs the ToS-mandated cleanups at most once per day. Call on app boot. */
 export async function runStartupMaintenance(
-  db: LibotDB,
+  db: BagtasDB,
   refreshFn: RefreshPlaceIdFn,
   now = Date.now(),
 ): Promise<void> {
