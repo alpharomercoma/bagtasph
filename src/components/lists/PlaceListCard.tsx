@@ -64,13 +64,13 @@ export function PlaceListCard({
         )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center gap-0">
         <a
           href={mapsHref(record, hydrated)}
           target="_blank"
           rel="noreferrer"
           aria-label="Open in Google Maps"
-          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-8")}
+          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-11")}
         >
           <ExternalLink className="size-4" />
         </a>
@@ -78,7 +78,7 @@ export function PlaceListCard({
           <Button
             variant="ghost"
             size="icon"
-            className="size-8 text-been"
+            className="size-11 text-been"
             aria-label="Napuntahan ko na — mark as visited"
             title="Mark as visited"
             onClick={() => onMove("visited")}
@@ -89,7 +89,7 @@ export function PlaceListCard({
           <Button
             variant="ghost"
             size="icon"
-            className="size-8 text-want"
+            className="size-11 text-want"
             aria-label="Back to Pupuntahan list"
             title="Move back to want-to-go"
             onClick={() => onMove("wishlist")}
@@ -100,7 +100,7 @@ export function PlaceListCard({
         <Button
           variant="ghost"
           size="icon"
-          className="size-8 text-muted-foreground hover:text-destructive"
+          className="size-11 text-muted-foreground hover:text-destructive"
           aria-label="Remove from list"
           title="Remove"
           onClick={onDelete}

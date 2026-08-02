@@ -41,7 +41,7 @@ export function FilterSheet({
           </Button>
         }
       />
-      <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-3xl">
+      <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-3xl lg:max-w-lg">
         <SheetHeader>
           <SheetTitle className="font-display">Anong trip mo?</SheetTitle>
           <SheetDescription>Tune what shows up in your deck.</SheetDescription>

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <article className="prose-invert flex-1 space-y-6 px-4 pt-3 pb-8 text-sm leading-relaxed">
+    <article className="w-full flex-1 space-y-6 px-4 pt-3 pb-8 text-sm leading-relaxed lg:mx-auto lg:max-w-2xl lg:px-8 lg:pt-6">
       <header>
         <h1 className="font-display text-2xl font-extrabold lowercase tracking-tight text-primary">
           about libot

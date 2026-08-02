@@ -30,7 +30,7 @@ export function ManualLocationDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-sm rounded-3xl">
+      <DialogContent className="max-w-sm rounded-3xl lg:max-w-md">
         <DialogHeader>
           <DialogTitle className="font-display">Saan tayo magsisimula?</DialogTitle>
           <DialogDescription>Pick a starting point for your deck.</DialogDescription>

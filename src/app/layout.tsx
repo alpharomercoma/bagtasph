@@ -3,6 +3,8 @@ import { Bricolage_Grotesque, Figtree, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { AppBoot } from "@/components/shared/AppBoot";
 import { AppNav } from "@/components/shared/AppNav";
+import { SidebarNav } from "@/components/shared/SidebarNav";
+import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
 
 const display = Bricolage_Grotesque({
@@ -29,7 +31,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#241a31",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfaf6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1517" },
+  ],
 };
 
 export default function RootLayout({
@@ -40,13 +45,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="flex min-h-dvh flex-col bg-background text-foreground">
-        <AppBoot />
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col pb-16">{children}</div>
-        <AppNav />
-        <Toaster position="top-center" />
+        <ThemeProvider>
+          <AppBoot />
+          <div className="flex min-h-dvh w-full">
+            <SidebarNav />
+            <main className="mx-auto flex w-full max-w-md flex-1 flex-col pb-16 lg:mx-0 lg:max-w-none lg:pb-0">
+              {children}
+            </main>
+          </div>
+          <AppNav />
+          <Toaster position="top-center" />
+        </ThemeProvider>
       </body>
     </html>
   );

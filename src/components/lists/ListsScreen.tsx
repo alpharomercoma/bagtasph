@@ -46,7 +46,7 @@ export function ListsScreen() {
   const { lookup, status } = usePlaceHydration(activeRecords.map((r) => r.placeId));
 
   return (
-    <div className="flex flex-1 flex-col gap-3 px-4 pt-3">
+    <div className="flex w-full flex-1 flex-col gap-3 px-4 pt-3 lg:mx-auto lg:max-w-4xl lg:px-8 lg:pt-6">
       <header className="flex items-center justify-between">
         <h1 className="font-display text-2xl font-extrabold lowercase tracking-tight text-primary">
           listahan
@@ -54,7 +54,7 @@ export function ListsScreen() {
       </header>
 
       <Tabs value={active} onValueChange={(v) => setActive(v as Verdict)}>
-        <TabsList className="w-full">
+        <TabsList className="w-full lg:max-w-md">
           {TABS.map((tab) => (
             <TabsTrigger key={tab.verdict} value={tab.verdict} className="flex-1 text-xs">
               {tab.emoji} {tab.label} ({byVerdict(tab.verdict).length})
@@ -63,9 +63,9 @@ export function ListsScreen() {
         </TabsList>
       </Tabs>
 
-      <div className="flex flex-1 flex-col gap-2 pb-4">
+      <div className="flex flex-1 flex-col gap-2 pb-4 lg:grid lg:grid-cols-2 lg:content-start lg:gap-3">
         {records !== undefined && activeRecords.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-border p-8 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-border p-8 text-center lg:col-span-2">
             <span className="text-4xl" aria-hidden>
               {activeTab.emoji}
             </span>

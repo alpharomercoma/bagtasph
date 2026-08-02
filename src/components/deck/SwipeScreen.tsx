@@ -8,6 +8,7 @@ import { deckStore as defaultDeckStore, type DeckState } from "@/stores/deck-sto
 import { useSettingsStore } from "@/stores/settings-store";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { useHotkeys } from "@/hooks/useHotkeys";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { photoUrl } from "@/lib/api/places-client";
 import type { Verdict } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ import { FilterSheet } from "@/components/filters/FilterSheet";
 import { ManualLocationDialog } from "@/components/location/ManualLocationDialog";
 import { SwipeCard } from "./SwipeCard";
 import { SwipeActionBar } from "./SwipeActionBar";
+import { PlaceDetailPanel } from "./PlaceDetailPanel";
 import {
   DeckEmptyState,
   DeckErrorState,
@@ -34,6 +36,7 @@ export function SwipeScreen({ store = defaultDeckStore }: { store?: StoreApi<Dec
   );
 
   const { status: geoStatus, request: requestLocation } = useGeolocation();
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
   const [exitVerdict, setExitVerdict] = useState<Verdict | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
@@ -84,9 +87,9 @@ export function SwipeScreen({ store = defaultDeckStore }: { store?: StoreApi<Dec
     status === "idle" && (geoStatus === "denied" || geoStatus === "unavailable");
 
   return (
-    <div className="flex h-full flex-1 flex-col px-4 pt-3">
-      <header className="flex items-center justify-between gap-2 pb-3">
-        <h1 className="font-display text-2xl font-extrabold lowercase tracking-tight text-primary">
+    <div className="flex h-full flex-1 flex-col px-4 pt-3 lg:grid lg:grid-cols-[minmax(0,1fr)_460px_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8 lg:px-8 lg:pt-6">
+      <header className="flex items-center justify-between gap-2 pb-3 lg:col-start-2 lg:row-start-1 lg:justify-end">
+        <h1 className="font-display text-2xl font-extrabold lowercase tracking-tight text-primary lg:hidden">
           libot
         </h1>
         <div className="flex items-center gap-2">
@@ -103,7 +106,8 @@ export function SwipeScreen({ store = defaultDeckStore }: { store?: StoreApi<Dec
         </div>
       </header>
 
-      <div className="relative min-h-105 flex-1">
+      <div className="flex flex-1 flex-col lg:col-start-2 lg:row-start-2">
+        <div className="relative min-h-105 w-full flex-1 lg:mx-auto lg:h-[560px] lg:max-h-[calc(100dvh-16rem)] lg:min-h-120 lg:w-105 lg:flex-none">
         {showLocationGate ? (
           <LocationDeniedState onPickCity={() => setLocationOpen(true)} />
         ) : status === "idle" || status === "loading" ? (
@@ -125,15 +129,37 @@ export function SwipeScreen({ store = defaultDeckStore }: { store?: StoreApi<Dec
             ))}
           </AnimatePresence>
         )}
+        </div>
+
+        <SwipeActionBar
+          onSwipe={triggerSwipe}
+          onUndo={undo}
+          canUndo={canUndo}
+          disabled={cards.length === 0}
+        />
+        <div aria-hidden className="hidden items-center justify-center gap-3 pb-2 lg:flex">
+          {[
+            ["←", "hindi"],
+            ["↑", "napuntahan"],
+            ["→", "gusto"],
+            ["u", "undo"],
+          ].map(([key, label]) => (
+            <span key={key} className="flex items-center gap-1 text-[11px] text-muted-foreground">
+              <kbd className="rounded-md border border-border bg-secondary px-1.5 py-0.5 font-mono">
+                {key}
+              </kbd>
+              {label}
+            </span>
+          ))}
+        </div>
+        <GoogleAttribution />
       </div>
 
-      <SwipeActionBar
-        onSwipe={triggerSwipe}
-        onUndo={undo}
-        canUndo={canUndo}
-        disabled={cards.length === 0}
-      />
-      <GoogleAttribution />
+      {isDesktop && (
+        <div className="lg:sticky lg:top-6 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100dvh-3rem)] lg:max-w-105 lg:overflow-y-auto">
+          <PlaceDetailPanel card={cards[0]} origin={origin} />
+        </div>
+      )}
 
       <ManualLocationDialog
         open={locationOpen}

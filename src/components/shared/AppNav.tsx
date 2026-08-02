@@ -2,24 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Bookmark, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const TABS = [
-  { href: "/", label: "Libot", icon: Compass },
-  { href: "/lists", label: "Listahan", icon: Bookmark },
-  { href: "/settings", label: "Settings", icon: Settings },
-] as const;
+import { NAV_TABS } from "./nav-tabs";
 
 export function AppNav() {
   const pathname = usePathname();
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 backdrop-blur"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 backdrop-blur lg:hidden"
     >
       <div className="mx-auto flex max-w-md items-stretch justify-around">
-        {TABS.map(({ href, label, icon: Icon }) => {
+        {NAV_TABS.map(({ href, label, icon: Icon }) => {
           const active = pathname === href;
           return (
             <Link

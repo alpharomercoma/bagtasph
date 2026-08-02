@@ -22,6 +22,7 @@ import { exportBackup, importBackup } from "@/lib/db/backup";
 import { getDb } from "@/lib/db/db";
 import type { Region } from "@/lib/fare/types";
 import { useSettingsStore } from "@/stores/settings-store";
+import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const REGIONS: { value: Region; label: string; detail: string }[] = [
@@ -74,7 +75,7 @@ export function SettingsScreen() {
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-5 px-4 pt-3 pb-6">
+    <div className="flex w-full flex-1 flex-col gap-5 px-4 pt-3 pb-6 lg:mx-auto lg:max-w-2xl lg:px-8 lg:pt-6">
       <h1 className="font-display text-2xl font-extrabold lowercase tracking-tight text-primary">
         settings
       </h1>
@@ -103,6 +104,14 @@ export function SettingsScreen() {
             </button>
           ))}
         </div>
+      </section>
+
+      <Separator />
+
+      <section className="space-y-2">
+        <SectionTitle>Itsura</SectionTitle>
+        <p className="text-xs text-muted-foreground">Light, dark, o sumunod sa system mo.</p>
+        <ThemeToggle />
       </section>
 
       <Separator />

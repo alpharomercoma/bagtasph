@@ -39,7 +39,7 @@ function Stamp({
   return (
     <motion.span
       style={{ opacity }}
-      className={`pointer-events-none absolute z-10 rotate-[-12deg] rounded-md border-4 px-3 py-1 font-display text-2xl font-extrabold uppercase tracking-wider ${className}`}
+      className={`pointer-events-none absolute z-10 rotate-[-12deg] rounded-md border-4 bg-background/85 px-3 py-1 font-display text-2xl font-extrabold uppercase tracking-wider backdrop-blur-sm ${className}`}
       aria-hidden
     >
       {text}
@@ -89,7 +89,7 @@ export function SwipeCard({
       onDragEnd={isTop ? handleDragEnd : undefined}
       whileDrag={{ cursor: "grabbing" }}
     >
-      <div className="relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-2xl shadow-black/40">
+      <div className="relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-2xl shadow-black/10 dark:shadow-black/40">
         {isTop && (
           <>
             <Stamp

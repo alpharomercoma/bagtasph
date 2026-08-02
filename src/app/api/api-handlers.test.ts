@@ -4,7 +4,7 @@ import { POST as detailsPost } from "./places/details/route";
 import { GET as photoGet } from "./places/photo/route";
 import { POST as travelTimesPost } from "./routes/travel-times/route";
 import { NEARBY_FIELD_MASK, DETAILS_FIELD_MASK, ROUTES_FIELD_MASK } from "@/lib/server/field-masks";
-import { resetRateLimiter } from "@/lib/server/rate-limit";
+import { DEFAULT_LIMITS, resetRateLimiter } from "@/lib/server/rate-limit";
 
 const fetchMock = vi.fn();
 
@@ -220,10 +220,10 @@ describe("POST /api/routes/travel-times", () => {
 
 describe("rate limiting", () => {
   test("returns 429 with Retry-After once the per-IP bucket is exhausted", async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ places: [] }));
+    fetchMock.mockImplementation(() => Promise.resolve(jsonResponse({ places: [] })));
     const body = { lat: 14.6, lng: 121, radiusMeters: 1000, includedTypes: ["cafe"] };
     let last: Response | undefined;
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < DEFAULT_LIMITS.nearby.limit + 1; i++) {
       last = await nearbyPost(post("/api/places/nearby", body, "8.8.8.8"));
     }
     expect(last!.status).toBe(429);

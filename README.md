@@ -19,7 +19,8 @@ All your data — swipes, lists, notes — lives in **your browser** (IndexedDB)
 - 🧾 Fare estimates as ranges (base → surge-capped), from a versioned, community-updatable [fare config](src/config/fares/fare-config.v1.json)
 - 📚 Lists page with per-verdict tabs, "open in Google Maps" links, move/remove actions
 - 💾 Export/import your data as JSON; clear everything anytime
-- 📲 Installable PWA, mobile-first "Manila golden hour" design
+- 📲 Installable PWA; single-column + bottom nav on mobile, sidebar + deck + live place-detail panel on desktop
+- 🎨 "Sea teal" 60/30/10 design in light and dark (follows your system, toggle in Settings); every color pair is WCAG AA-checked by an automated contrast gate in CI
 
 ## Self-hosting
 
@@ -53,9 +54,10 @@ Only **place IDs** may be stored indefinitely (refreshed in-app after ~11 months
 ## Development
 
 ```bash
-npm test            # Vitest (115 tests)
+npm test            # Vitest (124 tests)
 npm run typecheck   # tsc --noEmit
 npm run lint        # eslint
+npm run contrast    # WCAG AA gate over the theme tokens (light + dark)
 npm run build       # production build
 ```
 

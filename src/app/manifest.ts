@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Swipe through interesting places near you in the Philippines, with travel times and moto-taxi/car fare estimates.",
     start_url: "/",
     display: "standalone",
-    background_color: "#241a31",
-    theme_color: "#241a31",
+    background_color: "#fbfaf6",
+    theme_color: "#fbfaf6",
     icons: [
       {
         src: "/icon.svg",
