@@ -19,7 +19,7 @@ function place(id: string, latOffset = 0.01): PlaceLite {
 function makeDeps(overrides: Partial<DeckDeps> = {}): DeckDeps {
   return {
     searchNearby: vi.fn().mockResolvedValue([place("a"), place("b"), place("c")]),
-    searchText: vi.fn().mockResolvedValue([]),
+    searchText: vi.fn().mockResolvedValue({ places: [] }),
     repo: {
       recordSwipe: vi.fn().mockResolvedValue(undefined),
       undoSwipe: vi.fn().mockResolvedValue(undefined),
@@ -45,18 +45,80 @@ describe("deck store", () => {
 
   test("initDeck uses text search instead of categories when a query is set", async () => {
     const deps = makeDeps({
-      searchText: vi.fn().mockResolvedValue([place("s1"), place("s2", 0.02)]),
+      searchText: vi.fn().mockResolvedValue({ places: [place("s1"), place("s2", 0.02)] }),
       getSettings: () => ({ maxKm: 10, enabledGroupIds: ["cafes"], searchQuery: "karaoke" }),
     });
     const store = createDeckStore(deps);
     await store.getState().initDeck(ORIGIN);
-    expect(deps.searchText).toHaveBeenCalledWith({
-      query: "karaoke",
-      origin: ORIGIN,
-      radiusMeters: 10_000,
-    });
+    expect(deps.searchText).toHaveBeenCalledWith(
+      expect.objectContaining({ query: "karaoke", origin: ORIGIN, radiusMeters: 10_000 }),
+    );
     expect(deps.searchNearby).not.toHaveBeenCalled();
     expect(store.getState().cards.map((c) => c.id)).toEqual(["s1", "s2"]);
+  });
+
+  test("refill deepens the pool with DISTANCE rank, then sector rings", async () => {
+    const searchNearby = vi
+      .fn()
+      .mockResolvedValueOnce([place("a"), place("b"), place("c")]) // init: POPULARITY at origin
+      .mockResolvedValueOnce([place("a"), place("d", 0.02)]) // refill tier 1: DISTANCE, one fresh
+      .mockResolvedValue([]);
+    const deps = makeDeps({ searchNearby });
+    const store = createDeckStore(deps);
+    await store.getState().initDeck(ORIGIN);
+    await store.getState().refill();
+
+    expect(searchNearby).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({ origin: ORIGIN, radiusMeters: 10_000, rank: "POPULARITY" }),
+    );
+    expect(searchNearby).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({ radiusMeters: 10_000, rank: "DISTANCE" }),
+    );
+    expect(store.getState().cards.map((c) => c.id)).toEqual(["a", "b", "c", "d"]);
+
+    // next refill moves to sector rings: smaller radius, offset center
+    await store.getState().refill();
+    const sectorCall = searchNearby.mock.calls[2][0];
+    expect(sectorCall.radiusMeters).toBe(5_000);
+    expect(sectorCall.origin).not.toEqual(ORIGIN);
+  });
+
+  test("refill reports quota errors instead of a misleading empty state", async () => {
+    const quotaError = Object.assign(new Error("q"), { code: "QUOTA" });
+    const searchNearby = vi
+      .fn()
+      .mockResolvedValueOnce([place("a")]) // init: one card
+      .mockRejectedValue(quotaError); // every refill tier fails on quota
+    const deps = makeDeps({ searchNearby });
+    const store = createDeckStore(deps);
+    await store.getState().initDeck(ORIGIN);
+    await store.getState().swipe("passed"); // drains the only card, triggers refill
+    await vi.waitFor(() => {
+      expect(store.getState().status).toBe("error");
+    });
+    expect(store.getState().errorCode).toBe("QUOTA");
+  });
+
+  test("search-mode refill follows the next page token", async () => {
+    const searchText = vi
+      .fn()
+      .mockResolvedValueOnce({ places: [place("s1")], nextPageToken: "tok-2" })
+      .mockResolvedValueOnce({ places: [place("s2", 0.02)] });
+    const deps = makeDeps({
+      searchText,
+      getSettings: () => ({ maxKm: 10, enabledGroupIds: ["cafes"], searchQuery: "karaoke" }),
+    });
+    const store = createDeckStore(deps);
+    await store.getState().initDeck(ORIGIN);
+    await store.getState().refill();
+    expect(searchText).toHaveBeenNthCalledWith(2, expect.objectContaining({ pageToken: "tok-2" }));
+    expect(store.getState().cards.map((c) => c.id)).toEqual(["s1", "s2"]);
+
+    // token exhausted: further refills stop calling upstream
+    await store.getState().refill();
+    expect(searchText).toHaveBeenCalledTimes(2);
   });
 
   test("initDeck excludes already-swiped places", async () => {

@@ -9,12 +9,14 @@ export async function searchNearby(params: {
   origin: LatLng;
   radiusMeters: number;
   includedTypes: string[];
+  rank?: "POPULARITY" | "DISTANCE";
 }): Promise<PlaceLite[]> {
   const data = await postJson<{ places: PlaceLite[] }>("/api/places/nearby", {
     lat: params.origin.lat,
     lng: params.origin.lng,
     radiusMeters: params.radiusMeters,
     includedTypes: params.includedTypes,
+    rank: params.rank,
   });
   return data.places;
 }
@@ -51,14 +53,15 @@ export async function searchPlacesText(params: {
   query: string;
   origin: LatLng;
   radiusMeters: number;
-}): Promise<PlaceLite[]> {
-  const data = await postJson<{ places: PlaceLite[] }>("/api/places/search", {
+  pageToken?: string;
+}): Promise<{ places: PlaceLite[]; nextPageToken?: string }> {
+  return postJson<{ places: PlaceLite[]; nextPageToken?: string }>("/api/places/search", {
     query: params.query,
     lat: params.origin.lat,
     lng: params.origin.lng,
     radiusMeters: params.radiusMeters,
+    pageToken: params.pageToken,
   });
-  return data.places;
 }
 
 export function getPlaceInsights(

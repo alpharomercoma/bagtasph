@@ -37,12 +37,16 @@ export function createRateLimiter(buckets: Record<string, BucketConfig>) {
 }
 
 export const DEFAULT_LIMITS: Record<string, BucketConfig> = {
-  // One deck build fires one search per enabled category group (11 groups when
-  // all are on) — allow two full rebuilds per minute plus margin.
-  nearby: { limit: 24, windowMs: 60_000 },
+  // One deck build/tier fires one search per enabled category group (11 groups
+  // when all are on); a sparse-area refill can walk all 6 tiers in one pass
+  // (see MAX_NEARBY_TIERS in deck-store.ts) before finding fresh places, so a
+  // single refill can burst up to ~66 calls. Cap generously above that.
+  nearby: { limit: 90, windowMs: 60_000 },
   details: { limit: 30, windowMs: 60_000 },
   insights: { limit: 20, windowMs: 60_000 },
-  search: { limit: 12, windowMs: 60_000 },
+  // Each search-mode refill fetches one page (20 results); binge-swiping
+  // through a popular query can page several times a minute.
+  search: { limit: 30, windowMs: 60_000 },
   photo: { limit: 60, windowMs: 60_000 },
   routes: { limit: 30, windowMs: 60_000 },
 };

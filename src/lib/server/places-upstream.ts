@@ -45,7 +45,12 @@ export function flattenPlace(g: GooglePlace): PlaceLite {
 
 export async function searchNearbyUpstream(
   apiKey: string,
-  params: { center: LatLng; radiusMeters: number; includedTypes: string[] },
+  params: {
+    center: LatLng;
+    radiusMeters: number;
+    includedTypes: string[];
+    rank?: "POPULARITY" | "DISTANCE";
+  },
 ): Promise<PlaceLite[]> {
   const data = await googleFetch<{ places?: GooglePlace[] }>(`${PLACES_BASE}/places:searchNearby`, {
     method: "POST",
@@ -63,7 +68,7 @@ export async function searchNearbyUpstream(
       },
       includedTypes: params.includedTypes,
       maxResultCount: 20,
-      rankPreference: "POPULARITY",
+      rankPreference: params.rank ?? "POPULARITY",
       languageCode: "en",
       regionCode: "PH",
     }),
@@ -73,29 +78,34 @@ export async function searchNearbyUpstream(
 
 export async function searchTextUpstream(
   apiKey: string,
-  params: { query: string; center: LatLng; radiusMeters: number },
-): Promise<PlaceLite[]> {
-  const data = await googleFetch<{ places?: GooglePlace[] }>(`${PLACES_BASE}/places:searchText`, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "X-Goog-Api-Key": apiKey,
-      "X-Goog-FieldMask": TEXT_SEARCH_FIELD_MASK,
-    },
-    body: JSON.stringify({
-      textQuery: params.query,
-      locationBias: {
-        circle: {
-          center: { latitude: params.center.lat, longitude: params.center.lng },
-          radius: params.radiusMeters,
-        },
+  params: { query: string; center: LatLng; radiusMeters: number; pageToken?: string },
+): Promise<{ places: PlaceLite[]; nextPageToken?: string }> {
+  const data = await googleFetch<{ places?: GooglePlace[]; nextPageToken?: string }>(
+    `${PLACES_BASE}/places:searchText`,
+    {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "X-Goog-Api-Key": apiKey,
+        "X-Goog-FieldMask": `${TEXT_SEARCH_FIELD_MASK},nextPageToken`,
       },
-      maxResultCount: 20,
-      languageCode: "en",
-      regionCode: "PH",
-    }),
-  });
-  return (data.places ?? []).map(flattenPlace);
+      // Paging requests must repeat the exact original params alongside pageToken.
+      body: JSON.stringify({
+        textQuery: params.query,
+        locationBias: {
+          circle: {
+            center: { latitude: params.center.lat, longitude: params.center.lng },
+            radius: params.radiusMeters,
+          },
+        },
+        maxResultCount: 20,
+        languageCode: "en",
+        regionCode: "PH",
+        ...(params.pageToken ? { pageToken: params.pageToken } : {}),
+      }),
+    },
+  );
+  return { places: (data.places ?? []).map(flattenPlace), nextPageToken: data.nextPageToken };
 }
 
 interface GoogleReview {

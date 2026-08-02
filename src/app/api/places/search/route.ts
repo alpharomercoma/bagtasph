@@ -13,6 +13,7 @@ const BodySchema = z.object({
   lat: z.number().min(-90).max(90),
   lng: z.number().min(-180).max(180),
   radiusMeters: z.number().positive(),
+  pageToken: z.string().min(1).max(2000).optional(),
 });
 
 export async function POST(request: Request): Promise<Response> {
@@ -24,15 +25,16 @@ export async function POST(request: Request): Promise<Response> {
 
   const parsed = BodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return jsonError(400, "BAD_REQUEST");
-  const { query, lat, lng, radiusMeters } = parsed.data;
+  const { query, lat, lng, radiusMeters, pageToken } = parsed.data;
 
   try {
-    const places = await searchTextUpstream(apiKey, {
+    const { places, nextPageToken } = await searchTextUpstream(apiKey, {
       query,
       center: { lat, lng },
       radiusMeters: Math.min(Math.max(radiusMeters, 100), 50_000),
+      pageToken,
     });
-    return Response.json({ places });
+    return Response.json({ places, nextPageToken });
   } catch (e) {
     return upstreamErrorResponse(e);
   }

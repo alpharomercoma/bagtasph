@@ -14,6 +14,7 @@ const BodySchema = z.object({
   lng: z.number().min(-180).max(180),
   radiusMeters: z.number().positive(),
   includedTypes: z.array(z.string()).min(1).max(50),
+  rank: z.enum(["POPULARITY", "DISTANCE"]).optional(),
 });
 
 const ALLOWED_TYPES = new Set(ALL_INCLUDED_TYPES);
@@ -27,7 +28,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const parsed = BodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return jsonError(400, "BAD_REQUEST");
-  const { lat, lng, radiusMeters, includedTypes } = parsed.data;
+  const { lat, lng, radiusMeters, includedTypes, rank } = parsed.data;
 
   if (!includedTypes.every((t) => ALLOWED_TYPES.has(t))) {
     return jsonError(400, "UNSUPPORTED_TYPE");
@@ -38,6 +39,7 @@ export async function POST(request: Request): Promise<Response> {
       center: { lat, lng },
       radiusMeters: Math.min(Math.max(radiusMeters, 100), 50_000),
       includedTypes,
+      rank,
     });
     return Response.json({ places });
   } catch (e) {
