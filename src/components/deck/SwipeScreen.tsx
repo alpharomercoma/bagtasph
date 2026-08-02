@@ -84,6 +84,7 @@ export function SwipeScreen({ store = defaultDeckStore }: { store?: StoreApi<Dec
     ArrowRight: () => triggerSwipe("wishlist"),
     ArrowLeft: () => triggerSwipe("passed"),
     ArrowUp: () => triggerSwipe("visited"),
+    ArrowDown: () => triggerSwipe("saved"),
     u: undo,
   });
 
@@ -148,6 +149,7 @@ export function SwipeScreen({ store = defaultDeckStore }: { store?: StoreApi<Dec
           {[
             ["←", "hindi"],
             ["↑", "napuntahan"],
+            ["↓", "balikan"],
             ["→", "gusto"],
             ["u", "undo"],
           ].map(([key, label]) => (

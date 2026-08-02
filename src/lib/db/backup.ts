@@ -3,7 +3,7 @@ import type { LibotDB } from "./db";
 
 const BackupSwipeSchema = z.object({
   placeId: z.string().min(1),
-  verdict: z.enum(["wishlist", "visited", "passed"]),
+  verdict: z.enum(["wishlist", "visited", "passed", "saved"]),
   swipedAt: z.number(),
   updatedAt: z.number(),
   visitedAt: z.number().optional(),

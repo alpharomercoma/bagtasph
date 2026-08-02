@@ -10,7 +10,7 @@ interface Vec2 {
 
 /**
  * Decide the swipe verdict from a drag gesture.
- * Right → wishlist, left → passed, up → visited, down → nothing.
+ * Right → wishlist, left → passed, up → visited, down → saved (balikan).
  * Returns null when the gesture should spring back.
  */
 export function resolveSwipe(offset: Vec2, velocity: Vec2): Verdict | null {
@@ -22,8 +22,13 @@ export function resolveSwipe(offset: Vec2, velocity: Vec2): Verdict | null {
     if (offset.x < -DISTANCE_THRESHOLD_PX || velocity.x < -VELOCITY_THRESHOLD_PX_S) {
       return "passed";
     }
-  } else if (offset.y < -DISTANCE_THRESHOLD_PX || velocity.y < -VELOCITY_THRESHOLD_PX_S) {
-    return "visited";
+  } else {
+    if (offset.y < -DISTANCE_THRESHOLD_PX || velocity.y < -VELOCITY_THRESHOLD_PX_S) {
+      return "visited";
+    }
+    if (offset.y > DISTANCE_THRESHOLD_PX || velocity.y > VELOCITY_THRESHOLD_PX_S) {
+      return "saved";
+    }
   }
   return null;
 }

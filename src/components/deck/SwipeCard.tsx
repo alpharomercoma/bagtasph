@@ -21,6 +21,8 @@ const exitVariants = {
         return { x: -640, rotate: -18, opacity: 0, transition: EXIT_TRANSITION };
       case "visited":
         return { y: -760, opacity: 0, transition: EXIT_TRANSITION };
+      case "saved":
+        return { y: 760, opacity: 0, transition: EXIT_TRANSITION };
       default:
         return { opacity: 0, transition: { duration: 0.15 } };
     }
@@ -65,6 +67,7 @@ export function SwipeCard({
   const wantOpacity = useTransform(x, [40, 140], [0, 1]);
   const passOpacity = useTransform(x, [-140, -40], [1, 0]);
   const beenOpacity = useTransform(y, [-140, -40], [1, 0]);
+  const savedOpacity = useTransform(y, [40, 140], [0, 1]);
 
   const { info, status } = useTravelInfo(isTop ? card : undefined, origin);
   const groupLabel = CATEGORY_GROUPS.find((g) => g.id === card.categoryGroupId)?.label;
@@ -106,6 +109,11 @@ export function SwipeCard({
               text="Napuntahan na"
               className="left-1/2 top-1/3 -translate-x-1/2 rotate-[-4deg] border-been text-been"
               opacity={beenOpacity}
+            />
+            <Stamp
+              text="Balikan ko!"
+              className="bottom-1/3 left-1/2 -translate-x-1/2 rotate-[4deg] border-saved text-saved"
+              opacity={savedOpacity}
             />
           </>
         )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, X, MapPinCheck, Undo2 } from "lucide-react";
+import { Bookmark, Heart, X, MapPinCheck, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Verdict } from "@/lib/types";
 
@@ -38,6 +38,17 @@ export function SwipeActionBar({
         title="Pass (←)"
       >
         <X className="size-6" />
+      </Button>
+      <Button
+        variant="outline"
+        size="icon"
+        className="size-14 rounded-full border-2 border-saved text-saved hover:bg-saved/10"
+        onClick={() => onSwipe("saved")}
+        disabled={disabled}
+        aria-label="Balikan, save for later"
+        title="Save for later (↓)"
+      >
+        <Bookmark className="size-6" />
       </Button>
       <Button
         variant="outline"

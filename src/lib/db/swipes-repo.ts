@@ -67,12 +67,13 @@ export function createSwipesRepo(db: LibotDB) {
     },
 
     async countsByVerdict(): Promise<Record<Verdict, number>> {
-      const [wishlist, visited, passed] = await Promise.all([
+      const [wishlist, visited, passed, saved] = await Promise.all([
         db.swipes.where("verdict").equals("wishlist").count(),
         db.swipes.where("verdict").equals("visited").count(),
         db.swipes.where("verdict").equals("passed").count(),
+        db.swipes.where("verdict").equals("saved").count(),
       ]);
-      return { wishlist, visited, passed };
+      return { wishlist, visited, passed, saved };
     },
   };
 }

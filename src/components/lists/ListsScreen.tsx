@@ -18,6 +18,12 @@ const TABS: { verdict: Verdict; label: string; emoji: string; empty: string }[] 
     empty: "Wala pa dito. Swipe right ka muna sa mga gusto mo!",
   },
   {
+    verdict: "saved",
+    label: "Balikan",
+    emoji: "🔖",
+    empty: "Wala pa dito. Swipe down to bookmark interesting spots for later.",
+  },
+  {
     verdict: "visited",
     label: "Napuntahan",
     emoji: "📍",

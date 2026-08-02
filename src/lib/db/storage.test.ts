@@ -63,7 +63,7 @@ describe("swipes repo", () => {
     await repo.recordSwipe({ placeId: "a", verdict: "wishlist" });
     await repo.recordSwipe({ placeId: "b", verdict: "wishlist" });
     await repo.recordSwipe({ placeId: "c", verdict: "visited" });
-    expect(await repo.countsByVerdict()).toEqual({ wishlist: 2, visited: 1, passed: 0 });
+    expect(await repo.countsByVerdict()).toEqual({ wishlist: 2, visited: 1, passed: 0, saved: 0 });
   });
 });
 

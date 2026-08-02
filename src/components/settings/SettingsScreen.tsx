@@ -42,6 +42,7 @@ export function SettingsScreen() {
     const swipes = await getDb().swipes.toArray();
     return {
       wishlist: swipes.filter((s) => s.verdict === "wishlist").length,
+      saved: swipes.filter((s) => s.verdict === "saved").length,
       visited: swipes.filter((s) => s.verdict === "visited").length,
       passed: swipes.filter((s) => s.verdict === "passed").length,
     };
@@ -120,7 +121,7 @@ export function SettingsScreen() {
         <SectionTitle>Your data</SectionTitle>
         <p className="text-xs text-muted-foreground">
           {counts
-            ? `${counts.wishlist} pupuntahan · ${counts.visited} napuntahan · ${counts.passed} nilaktawan. All stored on this device only.`
+            ? `${counts.wishlist} pupuntahan · ${counts.saved} balikan · ${counts.visited} napuntahan · ${counts.passed} nilaktawan. All stored on this device only.`
             : "Everything is stored only on this device."}
         </p>
         <div className="flex flex-wrap gap-2">

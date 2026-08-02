@@ -120,9 +120,17 @@ describe("SwipeScreen", () => {
       ),
     );
 
+
     await userEvent.keyboard("u");
     await waitFor(() => expect(deps.repo.undoSwipe).toHaveBeenCalledWith("b"));
     await screen.findByText("Arcade Hub");
+
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() =>
+      expect(deps.repo.recordSwipe).toHaveBeenCalledWith(
+        expect.objectContaining({ placeId: "b", verdict: "saved" }),
+      ),
+    );
   });
 
   test("top card shows travel times and LTFRB fare estimates", async () => {

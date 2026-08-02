@@ -30,6 +30,8 @@ const TEXT_PAIRS = [
   ["been", "card"],
   ["pass", "background"],
   ["pass", "card"],
+  ["saved", "background"],
+  ["saved", "card"],
   ["sidebar-foreground", "sidebar"],
   ["sidebar-primary-foreground", "sidebar-primary"],
   ["sidebar-accent-foreground", "sidebar-accent"],

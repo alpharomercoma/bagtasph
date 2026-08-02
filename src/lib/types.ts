@@ -3,7 +3,7 @@ export interface LatLng {
   lng: number;
 }
 
-export type Verdict = "wishlist" | "visited" | "passed";
+export type Verdict = "wishlist" | "visited" | "passed" | "saved";
 
 export interface PhotoAttribution {
   displayName: string;

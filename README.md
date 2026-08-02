@@ -4,13 +4,14 @@
 
 Libot (Tagalog: *maglibot* — to roam around) is an open-source, no-sign-in, **local-first** web app for discovering interesting places near you in the Philippines. It shows nearby spots as a Tinder-style deck:
 
-- **Swipe right** → *Gusto ko!* — save it to your **Pupuntahan** (want to go) list
-- **Swipe left** → *Hindi* — pass, don't show again
-- **Swipe up** → *Napuntahan na!* — mark it as visited
+- **Swipe right** → *Gusto ko!* Save it to your **Pupuntahan** (want to go) list
+- **Swipe left** → *Hindi.* Pass, don't show again
+- **Swipe up** → *Napuntahan na!* Mark it as visited
+- **Swipe down** → *Balikan ko!* Bookmark it to look at later
 
 Every card shows the distance plus travel time by **foot 🚶, bicycle 🚲, motorcycle 🏍️, and car 🚗**, and estimated fares for **Angkas / JoyRide / Move It** (moto-taxi) and **Grab / InDrive** (car) computed from published **LTFRB fare matrices**.
 
-All your data — swipes, lists, notes — lives in **your browser** (IndexedDB). No accounts, no server database, no tracking. Drag, buttons, or keyboard (`←` `→` `↑`, `u` to undo) all work.
+All your data — swipes, lists, notes — lives in **your browser** (IndexedDB). No accounts, no server database, no tracking. Drag, buttons, or keyboard (`←` `→` `↑` `↓`, `u` to undo) all work.
 
 ## Features
 

@@ -16,8 +16,12 @@ describe("resolveSwipe", () => {
     expect(resolveSwipe({ x: 10, y: -150 }, still)).toBe("visited");
   });
 
-  test("downward drag never triggers", () => {
-    expect(resolveSwipe({ x: 0, y: 300 }, { x: 0, y: 900 })).toBeNull();
+  test("down past distance threshold → saved (balikan)", () => {
+    expect(resolveSwipe({ x: 10, y: 150 }, still)).toBe("saved");
+  });
+
+  test("downward flick → saved", () => {
+    expect(resolveSwipe({ x: 0, y: 20 }, { x: 0, y: 600 })).toBe("saved");
   });
 
   test("small offset with low velocity → null (spring back)", () => {
@@ -33,5 +37,6 @@ describe("resolveSwipe", () => {
   test("dominant axis wins on diagonal drags", () => {
     expect(resolveSwipe({ x: 120, y: -140 }, still)).toBe("visited");
     expect(resolveSwipe({ x: 140, y: -120 }, still)).toBe("wishlist");
+    expect(resolveSwipe({ x: 120, y: 140 }, still)).toBe("saved");
   });
 });

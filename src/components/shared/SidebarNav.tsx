@@ -20,8 +20,7 @@ export function SidebarNav() {
     >
       <Link href="/" className="mb-4 block px-1.5">
         <span className="font-display text-2xl font-extrabold lowercase tracking-tight text-primary">
-          <span aria-hidden>l</span>
-          <span className="sr-only whitespace-nowrap group-hover/nav:not-sr-only">ibot</span>
+          l<span className="sr-only whitespace-nowrap group-hover/nav:not-sr-only">ibot</span>
         </span>
         <span className="hidden whitespace-nowrap text-[10px] text-muted-foreground group-hover/nav:block">
           your city, one swipe at a time
