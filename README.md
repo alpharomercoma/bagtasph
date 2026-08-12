@@ -51,7 +51,46 @@ The key stays server-side: the browser talks only to Next.js route handlers that
 | Text search deck | Text Search Pro ($32/1k) | 5,000 | one call per search |
 | Ratings & reviews | Place Details Enterprise + Atmosphere ($40/1k) | 1,000 | top card on desktop only, session-cached |
 
-Fine for personal or small-group use. For a public deployment, set **per-SKU quota caps and billing alerts** in the Google Cloud console — the app's rate limiter is best-effort on serverless. Bicycle routing isn't available in the PH, so bike times are always local estimates (labeled "est.").
+Fine for personal or small-group use. Bicycle routing isn't available in the PH, so bike times are always local estimates (labeled "est.").
+
+### Spend guardrails
+
+The app's own defences — server-side key, hard-coded field masks, schema validation, a place-type allowlist, per-IP rate limits — shape traffic. **None of them is a spend ceiling.** The limiter in `src/lib/server/rate-limit.ts` is in-memory: on serverless every concurrent instance keeps its own counters and every cold start wipes them, so "30/min" really means "30 per instance per lifetime", and rotating IPs walk straight past it. Once a request is upstream, only Google can stop it.
+
+So the ceiling lives in Google Cloud, and `scripts/gcp-guardrails.sh` sets it:
+
+```bash
+./scripts/gcp-guardrails.sh status                 # what's capped right now
+./scripts/gcp-guardrails.sh apply --dry-run        # validate against Google, change nothing
+./scripts/gcp-guardrails.sh apply                  # quota caps + key restriction + budget
+./scripts/gcp-guardrails.sh restore                # lift the caps again
+```
+
+Needs the `gcloud` CLI, signed in as someone with Owner or Quota Administrator on the project. It is idempotent — re-running it is how you verify it.
+
+Three layers, doing three different jobs:
+
+| Layer | What it does | Stops spend? |
+|---|---|---|
+| Quota caps (per day + per minute) | Google returns 429 past the cap and stops billing | **Yes — the only thing that does** |
+| API key restriction | Key authorises 2 services instead of 35, so a leak can't reach expensive unrelated SKUs | No, limits blast radius |
+| Billing budget + alerts | Emails at 50/90/100% of $10/month | **No.** A budget is a smoke alarm, not a sprinkler |
+
+The default `strict` profile sets each cap to that SKU's monthly free tier ÷ 31 days, so a fully maxed-out month still lands inside the free tier and the worst case is **$0**:
+
+| Quota | Cap/day | Cap/min | Was |
+|---|---|---|---|
+| Nearby Search | 160 | 80 | 75,000 |
+| Text Search | 160 | 80 | 75,000 |
+| Place Details | 32 | 16 | 125,000 |
+| Place Photos | 32 | 16 | 175,000 |
+| Compute Routes | 96 | 48 | **unlimited** |
+
+Routes gets 96 rather than 32 because `/api/routes/travel-times` always fires DRIVE + WALK + TWO_WHEELER together, so exactly ⅓ of the calls hit the Enterprise two-wheeler SKU — 96/day keeps that SKU at 992 of its 1,000 free calls.
+
+**The trade-off is deliberate.** A daily cap converts an unbounded *cost* attack into a bounded *availability* one: whoever burns the cap takes that feature down until midnight Pacific. Under `strict` a heavy day of real use can do that to you too — the caps sit close to normal traffic, and Place Details/Photos at 32/day are roughly one busy session. The per-minute caps exist so a runaway loop can't drain a whole day in seconds. If you'd rather not throttle real users, `--profile balanced` (~$45/month worst case) or `--profile headroom` (~$250/month, above the observed peak day) trade the $0 guarantee for headroom.
+
+When a cap is hit, Google returns 429, `googleFetch` maps it to `UpstreamError("QUOTA")`, and the UI degrades rather than breaking: two-wheeler times fall back to a drive-derived estimate, and other surfaces show their empty state.
 
 ### Google ToS compliance (why local-first works)
 

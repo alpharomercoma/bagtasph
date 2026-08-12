@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "contrast": "node scripts/contrast-check.mjs"
+    "contrast": "node scripts/contrast-check.mjs",
+    "guardrails": "bash scripts/gcp-guardrails.sh"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
